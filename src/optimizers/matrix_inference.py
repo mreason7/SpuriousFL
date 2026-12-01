@@ -167,13 +167,21 @@ def train_left_right(loader, clf, optimizer, steps, device, verbose=1):
         optimizer.step()
 
 
-def estimate_interaction_matrix(n_targets, n_groups, data_splits: dict, train_idx, lr_clf, loader_cfg, device, verbose=1):
+def estimate_interaction_matrix(
+    n_targets, n_groups, data_splits: dict, train_idx, lr_clf, loader_cfg,
+    device, verbose=1, *, diagnostics=None,
+):
     m = torch.zeros((n_targets, n_groups), dtype=torch.int64)
+    if diagnostics is not None:
+        if n_groups != 2:
+            raise ValueError("DHT stage audit requires two true attribute groups")
+        diagnostics.update(pivot=int(train_idx), classes={})
 
     for key, value in data_splits.items():
         split = value[0]
         if key == train_idx:
             _, misclassified, *_ = split.tensors
+            pred_labels = misclassified
             for s in torch.unique(misclassified):
                 idx = misclassified == s
                 m[train_idx, s] = torch.sum(idx)
@@ -193,4 +201,18 @@ def estimate_interaction_matrix(n_targets, n_groups, data_splits: dict, train_id
             for s in torch.unique(pred_labels):
                 idx = pred_labels == s
                 m[key, s] = torch.sum(idx)
+
+        if diagnostics is not None:
+            _, misclassified, _, groups = split.tensors
+            diagnostics["classes"][str(int(key))] = {
+                "biased": binary_group_confusion(groups, misclassified),
+                "assigned": binary_group_confusion(groups, pred_labels),
+            }
     return m
+
+
+def binary_group_confusion(groups, predictions):
+    # True groups are used only here, after hard assignments have been made.
+    group_ids = groups.to(torch.int64)
+    prediction_ids = predictions.to(torch.int64)
+    return torch.bincount(2 * group_ids + prediction_ids, minlength=4).reshape(2, 2).tolist()

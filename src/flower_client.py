@@ -1,5 +1,6 @@
 from collections import Counter
 import itertools
+import json
 import flwr as fl
 from src import corr, utils
 from src.datasets.dataset_utils import ModifiedDataset, OneVsRestDataset, SubsetDataset, count_groups
@@ -193,7 +194,12 @@ class FlowerClient(fl.client.NumPyClient):
             # Do the rest
             if "groupweights" in self.conf["server_opt"]["client_info"] or "triplets" in self.conf["server_opt"]["client_info"]:
                 if "Npredicted" in self.conf["server_opt"]["client_info"]:
-                    N = self.predict_n_matrix()
+                    if self.conf["server_opt"].get("dht_stage_audit", False):
+                        diagnostics = {}
+                        N = self.predict_n_matrix(diagnostics=diagnostics)
+                        shared_metrics["dht_stage_audit"] = json.dumps(diagnostics, sort_keys=True)
+                    else:
+                        N = self.predict_n_matrix()
                         
                 if "groupweights" in self.conf["server_opt"]["client_info"]:
                     group_sizes = matrix_to_list(N)
@@ -273,7 +279,7 @@ class FlowerClient(fl.client.NumPyClient):
                 shared_metrics["local_norm"] = local_normalizing_vec
         return shared_metrics
     
-    def predict_n_matrix(self):
+    def predict_n_matrix(self, diagnostics=None):
         """Predict N matrix by training biased and spurious classifier"""
         train_ds = self.train_data.dataset
         gt_int_matrix, y_weights, _, y_array, _ = ground_truth_matrix(
@@ -409,7 +415,8 @@ class FlowerClient(fl.client.NumPyClient):
                 "batch_size": self.conf["client_opt"]["batch_size"],
             },
             device,
-            verbose=0
+            verbose=0,
+            diagnostics=diagnostics,
         )
 
         m_true = matrix_to_list(gt_int_matrix.cpu().numpy())
