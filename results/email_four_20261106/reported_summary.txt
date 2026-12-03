@@ -1,0 +1,35 @@
+Email-four-v1 results reported by user, 2026-11-06
+All accuracies in percent; gains in percentage points; standard deviations ddof=0.
+Original server artifacts not yet independently checked locally.
+
+cmnist_gsc
+seed | Random ACC | FedDiverse ACC | Random WGA | FedDiverse WGA | WGA gain
+42 | 95.6800 | 95.5900 | 92.9741 | 93.2535 | +0.2794
+3407 | 95.7200 | 95.6800 | 92.7873 | 93.1948 | +0.4075
+Random WGA: 92.8807 +/- 0.0934
+FedDiverse WGA: 93.2241 +/- 0.0294
+Gain: +0.3435
+
+spawrious_gsc
+seed | Random ACC | FedDiverse ACC | Random WGA | FedDiverse WGA | WGA gain
+42 | 93.8486 | 93.5726 | 87.8549 | 91.7981 | +3.9432
+3407 | 92.7445 | 92.8628 | 86.1199 | 86.7508 | +0.6309
+Random WGA: 86.9874 +/- 0.8675
+FedDiverse WGA: 89.2744 +/- 2.5237
+Gain: +2.2871
+
+spawrious_gci
+seed | Random ACC | FedDiverse ACC | Random WGA | FedDiverse WGA | WGA gain
+42 | 93.8880 | 93.0994 | 90.6940 | 87.3817 | -3.3123
+3407 | 92.9416 | 93.4148 | 85.3312 | 86.9085 | +1.5773
+Random WGA: 88.0126 +/- 2.6814
+FedDiverse WGA: 87.1451 +/- 0.2366
+Gain: -0.8675
+
+spawrious_gai
+seed | Random ACC | FedDiverse ACC | Random WGA | FedDiverse WGA | WGA gain
+42 | 92.2319 | 92.0347 | 85.3312 | 86.9085 | +1.5773
+3407 | 93.2571 | 93.3754 | 87.8549 | 89.5899 | +1.7350
+Random WGA: 86.5931 +/- 1.2618
+FedDiverse WGA: 88.2492 +/- 1.3407
+Gain: +1.6562

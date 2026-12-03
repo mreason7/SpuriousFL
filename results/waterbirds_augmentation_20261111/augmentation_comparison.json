@@ -1,0 +1,149 @@
+{
+  "units": "percent; differences in percentage points; std ddof=0",
+  "seeds": [
+    42,
+    3407,
+    2026
+  ],
+  "per_run": [
+    {
+      "seed": 42,
+      "method": "random",
+      "baseline_wga": 39.25233644859813,
+      "augmented_wga": 43.14641744548287,
+      "wga_change": 3.894080996884739,
+      "baseline_acc": 80.84225060407319,
+      "augmented_acc": 80.15188125647221,
+      "acc_change": -0.6903693476009778
+    },
+    {
+      "seed": 42,
+      "method": "feddiverse",
+      "baseline_wga": 46.41744548286604,
+      "augmented_wga": 55.45171339563863,
+      "wga_change": 9.034267912772584,
+      "baseline_acc": 81.9295823265447,
+      "augmented_acc": 82.67172937521575,
+      "acc_change": 0.7421470486710433
+    },
+    {
+      "seed": 3407,
+      "method": "random",
+      "baseline_wga": 42.05607476635514,
+      "augmented_wga": 42.834890965732086,
+      "wga_change": 0.7788161993769478,
+      "baseline_acc": 79.18536416983086,
+      "augmented_acc": 78.63306869175008,
+      "acc_change": -0.5522954780807794
+    },
+    {
+      "seed": 3407,
+      "method": "feddiverse",
+      "baseline_wga": 46.88473520249221,
+      "augmented_wga": 55.9190031152648,
+      "wga_change": 9.034267912772592,
+      "baseline_acc": 82.4301001035554,
+      "augmented_acc": 80.82499137038316,
+      "acc_change": -1.6051087331722442
+    },
+    {
+      "seed": 2026,
+      "method": "random",
+      "baseline_wga": 41.27725856697819,
+      "augmented_wga": 41.27725856697819,
+      "wga_change": 0.0,
+      "baseline_acc": 80.27269589230238,
+      "augmented_acc": 78.51225405591991,
+      "acc_change": -1.7604418363824692
+    },
+    {
+      "seed": 2026,
+      "method": "feddiverse",
+      "baseline_wga": 52.02492211838006,
+      "augmented_wga": 49.68847352024922,
+      "wga_change": -2.3364485981308434,
+      "baseline_acc": 82.68898860890576,
+      "augmented_acc": 81.37728684846392,
+      "acc_change": -1.311701760441835
+    }
+  ],
+  "aggregate": [
+    {
+      "method": "random",
+      "n": 3,
+      "baseline_wga": {
+        "mean": 40.861889927310486,
+        "std_population": 1.1817037047498484
+      },
+      "augmented_wga": {
+        "mean": 42.41952232606438,
+        "std_population": 0.8176539848402727
+      },
+      "wga_change": {
+        "mean": 1.5576323987538956,
+        "std_population": 1.6824352799605053
+      },
+      "baseline_acc": {
+        "mean": 80.10010355540214,
+        "std_population": 0.6873423455899176
+      },
+      "augmented_acc": {
+        "mean": 79.09906800138073,
+        "std_population": 0.746083488013651
+      },
+      "acc_change": {
+        "mean": -1.0010355540214089,
+        "std_population": 0.5399318010194467
+      }
+    },
+    {
+      "method": "feddiverse",
+      "n": 3,
+      "baseline_wga": {
+        "mean": 48.442367601246104,
+        "std_population": 2.5404215623520394
+      },
+      "augmented_wga": {
+        "mean": 53.68639667705088,
+        "std_population": 2.833388089229961
+      },
+      "wga_change": {
+        "mean": 5.244029075804778,
+        "std_population": 5.360207167873104
+      },
+      "baseline_acc": {
+        "mean": 82.34955701300196,
+        "std_population": 0.3152140727603867
+      },
+      "augmented_acc": {
+        "mean": 81.62466919802094,
+        "std_population": 0.7739547078813356
+      },
+      "acc_change": {
+        "mean": -0.724887814981012,
+        "std_population": 1.044243069178072
+      }
+    }
+  ],
+  "paired_method_effects": [
+    {
+      "seed": 42,
+      "baseline_method_gain": 7.165109034267914,
+      "augmented_method_gain": 12.30529595015576,
+      "gain_change": 5.1401869158878455
+    },
+    {
+      "seed": 3407,
+      "baseline_method_gain": 4.828660436137071,
+      "augmented_method_gain": 13.084112149532714,
+      "gain_change": 8.255451713395644
+    },
+    {
+      "seed": 2026,
+      "baseline_method_gain": 10.747663551401871,
+      "augmented_method_gain": 8.411214953271028,
+      "gain_change": -2.3364485981308434
+    }
+  ],
+  "mean_gain_change": 3.686396677050882
+}

@@ -1,0 +1,17 @@
+{
+  "received_date": "2026-11-12",
+  "source": "User-pasted six-run server summary",
+  "server_batch": "/root/SpuriousFL/run_logs/waterbirds-augmentation-formal-20261111-070921-904460",
+  "code_preparation_commit": "5996f99",
+  "verified": [
+    "six unique dataset/method/seed records",
+    "all WGA equal group minima",
+    "paired hashes within augmentation condition",
+    "all six data/initialization hash sets match original baseline"
+  ],
+  "not_independently_verified": [
+    "server actual plan and commit",
+    "server raw logs, schedules, configs, checkpoint files, environment"
+  ],
+  "note": "Local plan.json was prepared before training and is not the server-exported executed plan."
+}

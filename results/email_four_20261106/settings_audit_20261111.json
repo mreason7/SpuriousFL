@@ -1,0 +1,584 @@
+{
+  "audit_date": "2026-11-11",
+  "scope": "Read-only settings audit; no training or training-configuration changes.",
+  "sources": {
+    "paper": "https://arxiv.org/html/2504.11216v2",
+    "author_attachment": "D:/federated/FedDiverse/config.yaml",
+    "email_summary": "REPRO_STATUS.md section 6.16; original email not independently retrieved",
+    "historical_commit": "3c92e8a5a80be836041e1f43bd921ed862156e67",
+    "public_commit": "e0fc5ed5200339ff72c1428bb08115edb57b375d",
+    "formal_commit_files_match_current": {
+      "conf/spawrious_gai_author.yaml": true,
+      "conf/email_spawrious_gai_feddiverse.yaml": true,
+      "conf/email_waterbirds_dist_feddiverse.yaml": true,
+      "src/models/model_utils.py": true,
+      "src/models/mobilenet.py": true,
+      "src/datasets/waterbrids.py": true,
+      "src/datasets/data_splits.py": true,
+      "src/optimizers/optim_utils.py": true
+    },
+    "wilds": "https://raw.githubusercontent.com/p-lambda/wilds/main/wilds/datasets/waterbirds_dataset.py"
+  },
+  "pretraining": {
+    "paper_explicitly_says_imagenet": true,
+    "resolved_pretrained": true,
+    "attachment_field": "???",
+    "historical_factory_default": true,
+    "loading": "timm architecture created without automatic weights; custom local checkpoint loaded strictly; task classifier then replaced",
+    "sha256": "79fd10a481f4ab00f84ab972193f3301019d515b71b0653628a2ef49e3b60c88",
+    "matches_all_exported_plan_weight_hashes": true,
+    "unresolved": "Exact original run checkpoint provenance and original runtime pretrained override are not available; file name is not independent proof of training provenance."
+  },
+  "gai": {
+    "current_and_public": {
+      "clients": 25,
+      "total": 4600,
+      "counts_y_by_attribute": [
+        [
+          2000,
+          500
+        ],
+        [
+          2000,
+          100
+        ]
+      ],
+      "client_sizes": [
+        155,
+        175,
+        185,
+        185,
+        185,
+        185,
+        170,
+        170,
+        182,
+        182,
+        187,
+        187,
+        187,
+        187,
+        187,
+        187,
+        187,
+        187,
+        187,
+        187,
+        187,
+        187,
+        187,
+        187,
+        208
+      ]
+    },
+    "attachment_and_historical": {
+      "clients": 24,
+      "total": 5120,
+      "counts_y_by_attribute": [
+        [
+          60,
+          2500
+        ],
+        [
+          60,
+          2500
+        ]
+      ],
+      "client_sizes": [
+        70,
+        70,
+        70,
+        70,
+        242,
+        242,
+        242,
+        242,
+        242,
+        242,
+        242,
+        242,
+        242,
+        242,
+        242,
+        242,
+        242,
+        242,
+        242,
+        242,
+        242,
+        242,
+        242,
+        242
+      ]
+    },
+    "paper_clients": 25,
+    "conclusion": "Current partition matches published code and paper client count. Attachment identifies a distinct historical run; its membership in Table I is unconfirmed. Do not replace the baseline solely from attachment."
+  },
+  "waterbirds": {
+    "current_partition": {
+      "clients": 30,
+      "total": 4795,
+      "counts_y_by_attribute": [
+        [
+          3498,
+          184
+        ],
+        [
+          56,
+          1057
+        ]
+      ],
+      "client_sizes": [
+        166,
+        166,
+        158,
+        158,
+        156,
+        159,
+        159,
+        159,
+        159,
+        159,
+        159,
+        159,
+        159,
+        159,
+        160,
+        160,
+        160,
+        160,
+        160,
+        160,
+        160,
+        160,
+        160,
+        160,
+        160,
+        160,
+        160,
+        160,
+        160,
+        160
+      ]
+    },
+    "partition_matches_historical_and_public": true,
+    "train_transform": "Resize to 256x256 (bilinear), CenterCrop(224), ToTensor, ImageNet Normalize; no random crop or horizontal flip",
+    "public_and_historical_dataset_defaults": {
+      "aug_crop": 24,
+      "aug_horizontal_flip": true
+    },
+    "augmentation_conclusion": "Confirmed difference from dataset defaults; paper-run overrides unavailable, so this is not a confirmed Table I setting mismatch or demonstrated cause.",
+    "validation": "deepcopy(test); official validation subset not loaded",
+    "confounding_factor_0_5": "unused by WaterBirds path; does not generate a 50% correlation dataset",
+    "multiclass_true": "binary num_targets=2 does not enter one-vs-rest branch",
+    "evaluation": "minimum accuracy among four (y,background) groups; ordinary unweighted total ACC differs from WILDS adjusted ACC",
+    "all_six_runs_worst_group": "y1g0: waterbird on land",
+    "recorded_dataset_counts": {
+      "train": 4795,
+      "official_val_unused": 1199,
+      "test": 5794
+    },
+    "limitation": "Counts and Stanford archive origin are recorded in repro_1106; local WaterBirds metadata/images and server raw checkpoints/manifests/logs were not available for independent inspection."
+  },
+  "resolved_configs": {
+    "email_spawrious_gai_feddiverse": {
+      "seed": 42,
+      "client_opt": {
+        "subpop_optimizer": "ERM",
+        "base_optimizer": "SGD",
+        "learning_rate": 0.001,
+        "groupdro_eta": 0.01,
+        "cbloss_beta": 0.9999,
+        "focal_gamma": 1,
+        "dfr_reg": 0.1,
+        "fex_shallow_model": "CNN",
+        "fex_epochs": 5,
+        "fex_balance_classes": true,
+        "momentum": 0.9,
+        "batch_size": 28,
+        "epochs": 1,
+        "biased_trainer_epochs": 1,
+        "biased_trainer_steps": 50,
+        "left_right_trainer_epochs": 10,
+        "left_right_trainer_steps": 10,
+        "generalized_cross_entropy_q": 0.3,
+        "num_workers": 4,
+        "num_steps": null,
+        "biased_optimizer": "ReSample",
+        "proximal_mu": 0.1,
+        "hcsfed_compression_rate": 1e-05,
+        "hcsfed_num_clusters": 3,
+        "hcsfed_tolerance_gc": 0.1,
+        "hcsfed_tolerance_cl": 1e-12,
+        "AFed_generator_noise_dim": 32,
+        "AFed_lam": 0.0
+      },
+      "server_opt": {
+        "optimizer": "FedAvgM",
+        "rounds": 201,
+        "learning_rate": 0.1,
+        "beta_1": 0.95,
+        "beta_2": 0.99,
+        "tau": 1e-09,
+        "weight_clients": "same",
+        "participation": "selection",
+        "client_info": "groupweights_triplets_Npredicted",
+        "selection_method": "triplets_stochasticmatrix",
+        "weight_list": [],
+        "pretrain_rounds": 1,
+        "paper_faithful_pretrain": false,
+        "dht_collection_rounds": 0,
+        "num_active_clients": 9,
+        "fedpns_alpha": 2.0,
+        "fedpns_beta": 0.7,
+        "update_static_info_rounds": 0,
+        "multiclass": true,
+        "afed_generator": false,
+        "fairfed_beta": 0.1,
+        "pivot_mode": "legacy",
+        "client_id_mapping": "legacy",
+        "selector_mode": "legacy",
+        "joint_target": null,
+        "joint_max_swaps": 100
+      },
+      "wandb": false,
+      "model_options": {
+        "model_type": "MobileNet",
+        "norm_layer": "gn",
+        "pretrained": true,
+        "hidden_units": null
+      },
+      "dataset_options": {
+        "name": "Spawrious",
+        "num_targets": 2,
+        "num_groups": 2,
+        "norm": true,
+        "aug_crop": 0,
+        "aug_horizontal_flip": false,
+        "num_clients": 25,
+        "split_mode": "spawrious_GAI_2",
+        "input_size": 224,
+        "data_shuffle_seed": null,
+        "dirichlet_alpha": null,
+        "local_training_id": null,
+        "num_samples_per_class": null,
+        "locations": [
+          "beach",
+          "snow",
+          "desert",
+          "jungle",
+          "mountain",
+          "dirt"
+        ],
+        "breeds": [
+          "labrador",
+          "dachshund",
+          "bulldog",
+          "corgi"
+        ],
+        "categories": null,
+        "regions": null,
+        "confounding_factor": 0.5,
+        "num_celebrity": null,
+        "group_name": null,
+        "target_name": null,
+        "fairness_params": {
+          "favorable_label": 0,
+          "unfavorable_label": 1,
+          "privileged_protected_attribute": 0,
+          "unprivileged_protected_attribute": 1,
+          "calculate_fairness": false
+        }
+      },
+      "checkpoint": null,
+      "machine": {
+        "root_path": "",
+        "ray_init_args": {
+          "num_cpus": 8,
+          "num_gpus": 1,
+          "_system_config": {
+            "automatic_object_spilling_enabled": false
+          },
+          "include_dashboard": false,
+          "object_store_memory": 4294967296
+        },
+        "client_resources": {
+          "num_gpus": 0.25,
+          "num_cpus": 2
+        },
+        "CUDA_VISIBLE_DEVICES": "0"
+      },
+      "research": {
+        "enabled": false
+      }
+    },
+    "email_waterbirds_dist_feddiverse": {
+      "seed": 42,
+      "client_opt": {
+        "subpop_optimizer": "ERM",
+        "base_optimizer": "SGD",
+        "learning_rate": 0.001,
+        "groupdro_eta": 0.01,
+        "cbloss_beta": 0.9999,
+        "focal_gamma": 1,
+        "dfr_reg": 0.1,
+        "fex_shallow_model": "CNN",
+        "fex_epochs": 5,
+        "fex_balance_classes": true,
+        "momentum": 0.9,
+        "batch_size": 28,
+        "epochs": 1,
+        "biased_trainer_epochs": 1,
+        "biased_trainer_steps": 50,
+        "left_right_trainer_epochs": 10,
+        "left_right_trainer_steps": 10,
+        "generalized_cross_entropy_q": 0.3,
+        "num_workers": 4,
+        "num_steps": null,
+        "biased_optimizer": "ReSample",
+        "proximal_mu": 0.1,
+        "hcsfed_compression_rate": 1e-05,
+        "hcsfed_num_clusters": 3,
+        "hcsfed_tolerance_gc": 0.1,
+        "hcsfed_tolerance_cl": 1e-12,
+        "AFed_generator_noise_dim": 32,
+        "AFed_lam": 0.0
+      },
+      "server_opt": {
+        "optimizer": "FedAvgM",
+        "rounds": 201,
+        "learning_rate": 0.1,
+        "beta_1": 0.95,
+        "beta_2": 0.99,
+        "tau": 1e-09,
+        "weight_clients": "same",
+        "participation": "selection",
+        "client_info": "groupweights_triplets_Npredicted",
+        "selection_method": "triplets_stochasticmatrix",
+        "weight_list": [],
+        "pretrain_rounds": 1,
+        "paper_faithful_pretrain": false,
+        "dht_collection_rounds": 0,
+        "num_active_clients": 9,
+        "fedpns_alpha": 2.0,
+        "fedpns_beta": 0.7,
+        "update_static_info_rounds": 0,
+        "multiclass": true,
+        "afed_generator": false,
+        "fairfed_beta": 0.1,
+        "pivot_mode": "legacy",
+        "client_id_mapping": "legacy",
+        "selector_mode": "legacy",
+        "joint_target": null,
+        "joint_max_swaps": 100
+      },
+      "wandb": false,
+      "model_options": {
+        "model_type": "MobileNet",
+        "norm_layer": "gn",
+        "pretrained": true,
+        "hidden_units": null
+      },
+      "dataset_options": {
+        "name": "WaterBirds",
+        "num_targets": 2,
+        "num_groups": 2,
+        "norm": true,
+        "aug_crop": 0,
+        "aug_horizontal_flip": false,
+        "num_clients": 30,
+        "split_mode": "waterbirds_dist",
+        "input_size": 224,
+        "data_shuffle_seed": null,
+        "dirichlet_alpha": null,
+        "local_training_id": null,
+        "num_samples_per_class": null,
+        "locations": [
+          "beach",
+          "snow",
+          "desert",
+          "jungle",
+          "mountain",
+          "dirt"
+        ],
+        "breeds": [
+          "labrador",
+          "dachshund",
+          "bulldog",
+          "corgi"
+        ],
+        "categories": null,
+        "regions": null,
+        "confounding_factor": 0.5,
+        "num_celebrity": null,
+        "group_name": null,
+        "target_name": null,
+        "fairness_params": {
+          "favorable_label": 0,
+          "unfavorable_label": 1,
+          "privileged_protected_attribute": 0,
+          "unprivileged_protected_attribute": 1,
+          "calculate_fairness": false
+        }
+      },
+      "checkpoint": null,
+      "machine": {
+        "root_path": "",
+        "ray_init_args": {
+          "num_cpus": 8,
+          "num_gpus": 1,
+          "_system_config": {
+            "automatic_object_spilling_enabled": false
+          },
+          "include_dashboard": false,
+          "object_store_memory": 4294967296
+        },
+        "client_resources": {
+          "num_gpus": 0.25,
+          "num_cpus": 2
+        },
+        "CUDA_VISIBLE_DEVICES": "0"
+      },
+      "research": {
+        "enabled": false
+      }
+    },
+    "email_waterbirds_dist_random": {
+      "seed": 42,
+      "client_opt": {
+        "subpop_optimizer": "ERM",
+        "base_optimizer": "SGD",
+        "learning_rate": 0.001,
+        "groupdro_eta": 0.01,
+        "cbloss_beta": 0.9999,
+        "focal_gamma": 1,
+        "dfr_reg": 0.1,
+        "fex_shallow_model": "CNN",
+        "fex_epochs": 5,
+        "fex_balance_classes": true,
+        "momentum": 0.9,
+        "batch_size": 28,
+        "epochs": 1,
+        "biased_trainer_epochs": 1,
+        "biased_trainer_steps": 50,
+        "left_right_trainer_epochs": 10,
+        "left_right_trainer_steps": 10,
+        "generalized_cross_entropy_q": 0.3,
+        "num_workers": 4,
+        "num_steps": null,
+        "biased_optimizer": "ReSample",
+        "proximal_mu": 0.1,
+        "hcsfed_compression_rate": 1e-05,
+        "hcsfed_num_clusters": 3,
+        "hcsfed_tolerance_gc": 0.1,
+        "hcsfed_tolerance_cl": 1e-12,
+        "AFed_generator_noise_dim": 32,
+        "AFed_lam": 0.0
+      },
+      "server_opt": {
+        "optimizer": "FedAvgM",
+        "rounds": 200,
+        "learning_rate": 0.1,
+        "beta_1": 0.95,
+        "beta_2": 0.99,
+        "tau": 1e-09,
+        "weight_clients": "same",
+        "participation": "selection",
+        "client_info": "",
+        "selection_method": "random",
+        "weight_list": [],
+        "pretrain_rounds": 1,
+        "paper_faithful_pretrain": false,
+        "dht_collection_rounds": 0,
+        "num_active_clients": 9,
+        "fedpns_alpha": 2.0,
+        "fedpns_beta": 0.7,
+        "update_static_info_rounds": 0,
+        "multiclass": true,
+        "afed_generator": false,
+        "fairfed_beta": 0.1,
+        "pivot_mode": "legacy",
+        "client_id_mapping": "legacy",
+        "selector_mode": "legacy",
+        "joint_target": null,
+        "joint_max_swaps": 100
+      },
+      "wandb": false,
+      "model_options": {
+        "model_type": "MobileNet",
+        "norm_layer": "gn",
+        "pretrained": true,
+        "hidden_units": null
+      },
+      "dataset_options": {
+        "name": "WaterBirds",
+        "num_targets": 2,
+        "num_groups": 2,
+        "norm": true,
+        "aug_crop": 0,
+        "aug_horizontal_flip": false,
+        "num_clients": 30,
+        "split_mode": "waterbirds_dist",
+        "input_size": 224,
+        "data_shuffle_seed": null,
+        "dirichlet_alpha": null,
+        "local_training_id": null,
+        "num_samples_per_class": null,
+        "locations": [
+          "beach",
+          "snow",
+          "desert",
+          "jungle",
+          "mountain",
+          "dirt"
+        ],
+        "breeds": [
+          "labrador",
+          "dachshund",
+          "bulldog",
+          "corgi"
+        ],
+        "categories": null,
+        "regions": null,
+        "confounding_factor": 0.5,
+        "num_celebrity": null,
+        "group_name": null,
+        "target_name": null,
+        "fairness_params": {
+          "favorable_label": 0,
+          "unfavorable_label": 1,
+          "privileged_protected_attribute": 0,
+          "unprivileged_protected_attribute": 1,
+          "calculate_fairness": false
+        }
+      },
+      "checkpoint": null,
+      "machine": {
+        "root_path": "",
+        "ray_init_args": {
+          "num_cpus": 8,
+          "num_gpus": 1,
+          "_system_config": {
+            "automatic_object_spilling_enabled": false
+          },
+          "include_dashboard": false,
+          "object_store_memory": 4294967296
+        },
+        "client_resources": {
+          "num_gpus": 0.25,
+          "num_cpus": 2
+        },
+        "CUDA_VISIBLE_DEVICES": "0"
+      },
+      "research": {
+        "enabled": false
+      }
+    }
+  },
+  "next_actions": [
+    "Keep pretrained=true and existing 25-client GAI baseline.",
+    "Request original WaterBirds resolved config, preprocessing, weight identity and exact GAI Table I run IDs from author; no message sent.",
+    "If testing augmentation, use a separate paired condition with both methods and fixed seeds; select settings on validation, not test.",
+    "Do not claim augmentation explains WGA gap without a controlled experiment."
+  ]
+}

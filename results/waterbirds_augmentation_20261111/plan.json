@@ -1,0 +1,103 @@
+{
+  "protocol": "email-four-v1",
+  "jobs": [
+    {
+      "dataset": "waterbirds_dist",
+      "seed": 42,
+      "method": "random",
+      "rounds": 200,
+      "config": "email_waterbirds_dist_random_aug",
+      "command": [
+        "C:\\Users\\zy\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "train_waterbirds_augmentation.py",
+        "--config-name=email_waterbirds_dist_random_aug",
+        "seed=42",
+        "server_opt.rounds=200"
+      ],
+      "num_clients": 30,
+      "selected_clients": 9
+    },
+    {
+      "dataset": "waterbirds_dist",
+      "seed": 42,
+      "method": "feddiverse",
+      "rounds": 201,
+      "config": "email_waterbirds_dist_feddiverse_aug",
+      "command": [
+        "C:\\Users\\zy\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "train_waterbirds_augmentation.py",
+        "--config-name=email_waterbirds_dist_feddiverse_aug",
+        "seed=42",
+        "server_opt.rounds=201"
+      ],
+      "num_clients": 30,
+      "selected_clients": 9
+    },
+    {
+      "dataset": "waterbirds_dist",
+      "seed": 3407,
+      "method": "random",
+      "rounds": 200,
+      "config": "email_waterbirds_dist_random_aug",
+      "command": [
+        "C:\\Users\\zy\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "train_waterbirds_augmentation.py",
+        "--config-name=email_waterbirds_dist_random_aug",
+        "seed=3407",
+        "server_opt.rounds=200"
+      ],
+      "num_clients": 30,
+      "selected_clients": 9
+    },
+    {
+      "dataset": "waterbirds_dist",
+      "seed": 3407,
+      "method": "feddiverse",
+      "rounds": 201,
+      "config": "email_waterbirds_dist_feddiverse_aug",
+      "command": [
+        "C:\\Users\\zy\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "train_waterbirds_augmentation.py",
+        "--config-name=email_waterbirds_dist_feddiverse_aug",
+        "seed=3407",
+        "server_opt.rounds=201"
+      ],
+      "num_clients": 30,
+      "selected_clients": 9
+    },
+    {
+      "dataset": "waterbirds_dist",
+      "seed": 2026,
+      "method": "random",
+      "rounds": 200,
+      "config": "email_waterbirds_dist_random_aug",
+      "command": [
+        "C:\\Users\\zy\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "train_waterbirds_augmentation.py",
+        "--config-name=email_waterbirds_dist_random_aug",
+        "seed=2026",
+        "server_opt.rounds=200"
+      ],
+      "num_clients": 30,
+      "selected_clients": 9
+    },
+    {
+      "dataset": "waterbirds_dist",
+      "seed": 2026,
+      "method": "feddiverse",
+      "rounds": 201,
+      "config": "email_waterbirds_dist_feddiverse_aug",
+      "command": [
+        "C:\\Users\\zy\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "train_waterbirds_augmentation.py",
+        "--config-name=email_waterbirds_dist_feddiverse_aug",
+        "seed=2026",
+        "server_opt.rounds=201"
+      ],
+      "num_clients": 30,
+      "selected_clients": 9
+    }
+  ],
+  "append_to": null,
+  "existing_runs": 0
+}

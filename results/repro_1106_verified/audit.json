@@ -1,0 +1,482 @@
+[
+  {
+    "dataset": "cmnist_gsc",
+    "method": "random",
+    "seed": 42,
+    "batch": "run_logs/email-four-formal",
+    "commit": "d60e0f9f1f8fdf46480eb02ecf1f1f7f108de1ab",
+    "checkpoint": "checkpoints/20261105-131715",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "cmnist_gsc",
+    "method": "feddiverse",
+    "seed": 42,
+    "batch": "run_logs/email-four-formal",
+    "commit": "d60e0f9f1f8fdf46480eb02ecf1f1f7f108de1ab",
+    "checkpoint": "checkpoints/20261105-134554",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "cmnist_gsc",
+    "method": "random",
+    "seed": 3407,
+    "batch": "run_logs/email-four-formal",
+    "commit": "d60e0f9f1f8fdf46480eb02ecf1f1f7f108de1ab",
+    "checkpoint": "checkpoints/20261105-141459",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "cmnist_gsc",
+    "method": "feddiverse",
+    "seed": 3407,
+    "batch": "run_logs/email-four-formal",
+    "commit": "d60e0f9f1f8fdf46480eb02ecf1f1f7f108de1ab",
+    "checkpoint": "checkpoints/20261105-144340",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "spawrious_gsc",
+    "method": "random",
+    "seed": 42,
+    "batch": "run_logs/email-four-formal",
+    "commit": "d60e0f9f1f8fdf46480eb02ecf1f1f7f108de1ab",
+    "checkpoint": "checkpoints/20261105-151252",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "spawrious_gsc",
+    "method": "feddiverse",
+    "seed": 42,
+    "batch": "run_logs/email-four-formal",
+    "commit": "d60e0f9f1f8fdf46480eb02ecf1f1f7f108de1ab",
+    "checkpoint": "checkpoints/20261105-154512",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "spawrious_gsc",
+    "method": "random",
+    "seed": 3407,
+    "batch": "run_logs/email-four-formal",
+    "commit": "d60e0f9f1f8fdf46480eb02ecf1f1f7f108de1ab",
+    "checkpoint": "checkpoints/20261105-161816",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "spawrious_gsc",
+    "method": "feddiverse",
+    "seed": 3407,
+    "batch": "run_logs/email-four-formal",
+    "commit": "d60e0f9f1f8fdf46480eb02ecf1f1f7f108de1ab",
+    "checkpoint": "checkpoints/20261105-165028",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "spawrious_gci",
+    "method": "random",
+    "seed": 42,
+    "batch": "run_logs/email-four-formal",
+    "commit": "d60e0f9f1f8fdf46480eb02ecf1f1f7f108de1ab",
+    "checkpoint": "checkpoints/20261105-172341",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "spawrious_gci",
+    "method": "feddiverse",
+    "seed": 42,
+    "batch": "run_logs/email-four-formal",
+    "commit": "d60e0f9f1f8fdf46480eb02ecf1f1f7f108de1ab",
+    "checkpoint": "checkpoints/20261105-175553",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "spawrious_gci",
+    "method": "random",
+    "seed": 3407,
+    "batch": "run_logs/email-four-formal",
+    "commit": "d60e0f9f1f8fdf46480eb02ecf1f1f7f108de1ab",
+    "checkpoint": "checkpoints/20261105-182857",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "spawrious_gci",
+    "method": "feddiverse",
+    "seed": 3407,
+    "batch": "run_logs/email-four-formal",
+    "commit": "d60e0f9f1f8fdf46480eb02ecf1f1f7f108de1ab",
+    "checkpoint": "checkpoints/20261105-190114",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "spawrious_gai",
+    "method": "random",
+    "seed": 42,
+    "batch": "run_logs/email-four-formal",
+    "commit": "d60e0f9f1f8fdf46480eb02ecf1f1f7f108de1ab",
+    "checkpoint": "checkpoints/20261105-193401",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "spawrious_gai",
+    "method": "feddiverse",
+    "seed": 42,
+    "batch": "run_logs/email-four-formal",
+    "commit": "d60e0f9f1f8fdf46480eb02ecf1f1f7f108de1ab",
+    "checkpoint": "checkpoints/20261105-200538",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "spawrious_gai",
+    "method": "random",
+    "seed": 3407,
+    "batch": "run_logs/email-four-formal",
+    "commit": "d60e0f9f1f8fdf46480eb02ecf1f1f7f108de1ab",
+    "checkpoint": "checkpoints/20261105-203803",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "spawrious_gai",
+    "method": "feddiverse",
+    "seed": 3407,
+    "batch": "run_logs/email-four-formal",
+    "commit": "d60e0f9f1f8fdf46480eb02ecf1f1f7f108de1ab",
+    "checkpoint": "checkpoints/20261105-210941",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "waterbirds_dist",
+    "method": "random",
+    "seed": 42,
+    "batch": "run_logs/email-four-formal",
+    "commit": "23fa5a9016f197217e869c9826f9396430007625",
+    "checkpoint": "checkpoints/20261106-083945",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "waterbirds_dist",
+    "method": "feddiverse",
+    "seed": 42,
+    "batch": "run_logs/email-four-formal",
+    "commit": "23fa5a9016f197217e869c9826f9396430007625",
+    "checkpoint": "checkpoints/20261106-095626",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "waterbirds_dist",
+    "method": "random",
+    "seed": 3407,
+    "batch": "run_logs/email-four-formal",
+    "commit": "23fa5a9016f197217e869c9826f9396430007625",
+    "checkpoint": "checkpoints/20261106-111619",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "waterbirds_dist",
+    "method": "feddiverse",
+    "seed": 3407,
+    "batch": "run_logs/email-four-formal",
+    "commit": "23fa5a9016f197217e869c9826f9396430007625",
+    "checkpoint": "checkpoints/20261106-123236",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "spawrious_4",
+    "method": "random",
+    "seed": 42,
+    "batch": "run_logs/email-four-formal",
+    "commit": "23fa5a9016f197217e869c9826f9396430007625",
+    "checkpoint": "checkpoints/20261106-134907",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "spawrious_4",
+    "method": "feddiverse",
+    "seed": 42,
+    "batch": "run_logs/email-four-formal",
+    "commit": "23fa5a9016f197217e869c9826f9396430007625",
+    "checkpoint": "checkpoints/20261106-144727",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "spawrious_4",
+    "method": "random",
+    "seed": 3407,
+    "batch": "run_logs/email-four-formal",
+    "commit": "23fa5a9016f197217e869c9826f9396430007625",
+    "checkpoint": "checkpoints/20261106-154533",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "spawrious_4",
+    "method": "feddiverse",
+    "seed": 3407,
+    "batch": "run_logs/email-four-formal",
+    "commit": "23fa5a9016f197217e869c9826f9396430007625",
+    "checkpoint": "checkpoints/20261106-164422",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "spawrious_gci_100",
+    "method": "random",
+    "seed": 42,
+    "batch": "run_logs/email-four-formal",
+    "commit": "23fa5a9016f197217e869c9826f9396430007625",
+    "checkpoint": "checkpoints/20261106-174246",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "spawrious_gci_100",
+    "method": "feddiverse",
+    "seed": 42,
+    "batch": "run_logs/email-four-formal",
+    "commit": "23fa5a9016f197217e869c9826f9396430007625",
+    "checkpoint": "checkpoints/20261106-181531",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "spawrious_gci_100",
+    "method": "random",
+    "seed": 3407,
+    "batch": "run_logs/email-four-formal",
+    "commit": "23fa5a9016f197217e869c9826f9396430007625",
+    "checkpoint": "checkpoints/20261106-185055",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "spawrious_gci_100",
+    "method": "feddiverse",
+    "seed": 3407,
+    "batch": "run_logs/email-four-formal",
+    "commit": "23fa5a9016f197217e869c9826f9396430007625",
+    "checkpoint": "checkpoints/20261106-192335",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "cmnist_gsc",
+    "method": "random",
+    "seed": 2026,
+    "batch": "run_logs/email-four-formal",
+    "commit": "23fa5a9016f197217e869c9826f9396430007625",
+    "checkpoint": "checkpoints/20261109-032059",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "cmnist_gsc",
+    "method": "feddiverse",
+    "seed": 2026,
+    "batch": "run_logs/email-four-formal",
+    "commit": "23fa5a9016f197217e869c9826f9396430007625",
+    "checkpoint": "checkpoints/20261109-035002",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "spawrious_gsc",
+    "method": "random",
+    "seed": 2026,
+    "batch": "run_logs/email-four-formal",
+    "commit": "23fa5a9016f197217e869c9826f9396430007625",
+    "checkpoint": "checkpoints/20261109-041915",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "spawrious_gsc",
+    "method": "feddiverse",
+    "seed": 2026,
+    "batch": "run_logs/email-four-formal",
+    "commit": "23fa5a9016f197217e869c9826f9396430007625",
+    "checkpoint": "checkpoints/20261109-045553",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "spawrious_gci",
+    "method": "random",
+    "seed": 2026,
+    "batch": "run_logs/email-four-formal",
+    "commit": "23fa5a9016f197217e869c9826f9396430007625",
+    "checkpoint": "checkpoints/20261109-052850",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "spawrious_gci",
+    "method": "feddiverse",
+    "seed": 2026,
+    "batch": "run_logs/email-four-formal",
+    "commit": "23fa5a9016f197217e869c9826f9396430007625",
+    "checkpoint": "checkpoints/20261109-060030",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "spawrious_gai",
+    "method": "random",
+    "seed": 2026,
+    "batch": "run_logs/email-four-formal",
+    "commit": "23fa5a9016f197217e869c9826f9396430007625",
+    "checkpoint": "checkpoints/20261109-063254",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "spawrious_gai",
+    "method": "feddiverse",
+    "seed": 2026,
+    "batch": "run_logs/email-four-formal",
+    "commit": "23fa5a9016f197217e869c9826f9396430007625",
+    "checkpoint": "checkpoints/20261109-070405",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "waterbirds_dist",
+    "method": "random",
+    "seed": 2026,
+    "batch": "run_logs/email-four-formal",
+    "commit": "23fa5a9016f197217e869c9826f9396430007625",
+    "checkpoint": "checkpoints/20261109-073558",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "waterbirds_dist",
+    "method": "feddiverse",
+    "seed": 2026,
+    "batch": "run_logs/email-four-formal",
+    "commit": "23fa5a9016f197217e869c9826f9396430007625",
+    "checkpoint": "checkpoints/20261109-085249",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "spawrious_4",
+    "method": "random",
+    "seed": 2026,
+    "batch": "run_logs/email-four-formal",
+    "commit": "23fa5a9016f197217e869c9826f9396430007625",
+    "checkpoint": "checkpoints/20261109-100900",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "spawrious_4",
+    "method": "feddiverse",
+    "seed": 2026,
+    "batch": "run_logs/email-four-formal",
+    "commit": "23fa5a9016f197217e869c9826f9396430007625",
+    "checkpoint": "checkpoints/20261109-111114",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "spawrious_gci_100",
+    "method": "random",
+    "seed": 2026,
+    "batch": "run_logs/email-four-formal",
+    "commit": "23fa5a9016f197217e869c9826f9396430007625",
+    "checkpoint": "checkpoints/20261109-120827",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "spawrious_gci_100",
+    "method": "feddiverse",
+    "seed": 2026,
+    "batch": "run_logs/email-four-formal",
+    "commit": "23fa5a9016f197217e869c9826f9396430007625",
+    "checkpoint": "checkpoints/20261109-124041",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "waterbirds_dist",
+    "method": "random",
+    "seed": 42,
+    "batch": "run_logs/waterbirds-augmentation-formal-20261111-070921-904460",
+    "commit": "5996f99e8a964a0971979ee6690f2e92d8244b96",
+    "checkpoint": "checkpoints/20261111-070927",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "waterbirds_dist",
+    "method": "feddiverse",
+    "seed": 42,
+    "batch": "run_logs/waterbirds-augmentation-formal-20261111-070921-904460",
+    "commit": "5996f99e8a964a0971979ee6690f2e92d8244b96",
+    "checkpoint": "checkpoints/20261111-082846",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "waterbirds_dist",
+    "method": "random",
+    "seed": 3407,
+    "batch": "run_logs/waterbirds-augmentation-formal-20261111-070921-904460",
+    "commit": "5996f99e8a964a0971979ee6690f2e92d8244b96",
+    "checkpoint": "checkpoints/20261111-094819",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "waterbirds_dist",
+    "method": "feddiverse",
+    "seed": 3407,
+    "batch": "run_logs/waterbirds-augmentation-formal-20261111-070921-904460",
+    "commit": "5996f99e8a964a0971979ee6690f2e92d8244b96",
+    "checkpoint": "checkpoints/20261111-110621",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "waterbirds_dist",
+    "method": "random",
+    "seed": 2026,
+    "batch": "run_logs/waterbirds-augmentation-formal-20261111-070921-904460",
+    "commit": "5996f99e8a964a0971979ee6690f2e92d8244b96",
+    "checkpoint": "checkpoints/20261111-122606",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  },
+  {
+    "dataset": "waterbirds_dist",
+    "method": "feddiverse",
+    "seed": 2026,
+    "batch": "run_logs/waterbirds-augmentation-formal-20261111-070921-904460",
+    "commit": "5996f99e8a964a0971979ee6690f2e92d8244b96",
+    "checkpoint": "checkpoints/20261111-134416",
+    "code_hashes": 12,
+    "code_hash_mismatches": []
+  }
+]

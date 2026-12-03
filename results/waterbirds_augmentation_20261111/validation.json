@@ -1,0 +1,8 @@
+{
+  "cpu_tests": 16,
+  "configuration_check": "passed",
+  "gpu_smoke": "not independently inspected",
+  "formal_runs": "six results reported by user; summary hashes and metrics verified locally",
+  "metadata_rng_note": "Driver group counting preserves torch CPU RNG; all runs must match frozen baseline data and initialization hashes before training.",
+  "result_provenance": "result_provenance.json"
+}

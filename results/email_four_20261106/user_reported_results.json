@@ -1,0 +1,183 @@
+{
+  "date": "2026-11-06",
+  "protocol": "email-four-v1",
+  "branch": "codex/email-four-datasets-42-3407",
+  "source": "User-posted server summary in this chat; original files/checkpoints have not been downloaded or independently checked here.",
+  "precision": "Four-decimal user output; reported aggregate statistics retained without recomputing from rounded run values.",
+  "runs": [
+    {
+      "dataset": "cmnist_gsc",
+      "method": "random",
+      "seed": 42,
+      "test_accuracy": 95.68,
+      "worst_group": 92.9741,
+      "num_clients": 24
+    },
+    {
+      "dataset": "cmnist_gsc",
+      "method": "feddiverse",
+      "seed": 42,
+      "test_accuracy": 95.59,
+      "worst_group": 93.2535,
+      "num_clients": 24
+    },
+    {
+      "dataset": "cmnist_gsc",
+      "method": "random",
+      "seed": 3407,
+      "test_accuracy": 95.72,
+      "worst_group": 92.7873,
+      "num_clients": 24
+    },
+    {
+      "dataset": "cmnist_gsc",
+      "method": "feddiverse",
+      "seed": 3407,
+      "test_accuracy": 95.68,
+      "worst_group": 93.1948,
+      "num_clients": 24
+    },
+    {
+      "dataset": "spawrious_gsc",
+      "method": "random",
+      "seed": 42,
+      "test_accuracy": 93.8486,
+      "worst_group": 87.8549,
+      "num_clients": 24
+    },
+    {
+      "dataset": "spawrious_gsc",
+      "method": "feddiverse",
+      "seed": 42,
+      "test_accuracy": 93.5726,
+      "worst_group": 91.7981,
+      "num_clients": 24
+    },
+    {
+      "dataset": "spawrious_gsc",
+      "method": "random",
+      "seed": 3407,
+      "test_accuracy": 92.7445,
+      "worst_group": 86.1199,
+      "num_clients": 24
+    },
+    {
+      "dataset": "spawrious_gsc",
+      "method": "feddiverse",
+      "seed": 3407,
+      "test_accuracy": 92.8628,
+      "worst_group": 86.7508,
+      "num_clients": 24
+    },
+    {
+      "dataset": "spawrious_gci",
+      "method": "random",
+      "seed": 42,
+      "test_accuracy": 93.888,
+      "worst_group": 90.694,
+      "num_clients": 24
+    },
+    {
+      "dataset": "spawrious_gci",
+      "method": "feddiverse",
+      "seed": 42,
+      "test_accuracy": 93.0994,
+      "worst_group": 87.3817,
+      "num_clients": 24
+    },
+    {
+      "dataset": "spawrious_gci",
+      "method": "random",
+      "seed": 3407,
+      "test_accuracy": 92.9416,
+      "worst_group": 85.3312,
+      "num_clients": 24
+    },
+    {
+      "dataset": "spawrious_gci",
+      "method": "feddiverse",
+      "seed": 3407,
+      "test_accuracy": 93.4148,
+      "worst_group": 86.9085,
+      "num_clients": 24
+    },
+    {
+      "dataset": "spawrious_gai",
+      "method": "random",
+      "seed": 42,
+      "test_accuracy": 92.2319,
+      "worst_group": 85.3312,
+      "num_clients": 25
+    },
+    {
+      "dataset": "spawrious_gai",
+      "method": "feddiverse",
+      "seed": 42,
+      "test_accuracy": 92.0347,
+      "worst_group": 86.9085,
+      "num_clients": 25
+    },
+    {
+      "dataset": "spawrious_gai",
+      "method": "random",
+      "seed": 3407,
+      "test_accuracy": 93.2571,
+      "worst_group": 87.8549,
+      "num_clients": 25
+    },
+    {
+      "dataset": "spawrious_gai",
+      "method": "feddiverse",
+      "seed": 3407,
+      "test_accuracy": 93.3754,
+      "worst_group": 89.5899,
+      "num_clients": 25
+    }
+  ],
+  "reported_aggregates": {
+    "cmnist_gsc": {
+      "random_mean_std": [
+        92.8807,
+        0.0934
+      ],
+      "feddiverse_mean_std": [
+        93.2241,
+        0.0294
+      ],
+      "wga_gain": 0.3435
+    },
+    "spawrious_gsc": {
+      "random_mean_std": [
+        86.9874,
+        0.8675
+      ],
+      "feddiverse_mean_std": [
+        89.2744,
+        2.5237
+      ],
+      "wga_gain": 2.2871
+    },
+    "spawrious_gci": {
+      "random_mean_std": [
+        88.0126,
+        2.6814
+      ],
+      "feddiverse_mean_std": [
+        87.1451,
+        0.2366
+      ],
+      "wga_gain": -0.8675
+    },
+    "spawrious_gai": {
+      "random_mean_std": [
+        86.5931,
+        1.2618
+      ],
+      "feddiverse_mean_std": [
+        88.2492,
+        1.3407
+      ],
+      "wga_gain": 1.6562
+    }
+  }
+}

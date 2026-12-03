@@ -1,0 +1,170 @@
+[
+  {
+    "dataset": "cmnist_gsc",
+    "method": "random",
+    "n": 3,
+    "seeds": [
+      42,
+      3407,
+      2026
+    ],
+    "mean": 93.27847067795045,
+    "std_population": 0.567719967356455
+  },
+  {
+    "dataset": "cmnist_gsc",
+    "method": "feddiverse",
+    "n": 3,
+    "seeds": [
+      42,
+      3407,
+      2026
+    ],
+    "mean": 93.45258068687602,
+    "std_population": 0.32395386204445625
+  },
+  {
+    "dataset": "spawrious_gsc",
+    "method": "random",
+    "n": 3,
+    "seeds": [
+      42,
+      3407,
+      2026
+    ],
+    "mean": 87.43427970557309,
+    "std_population": 0.9492886480161844
+  },
+  {
+    "dataset": "spawrious_gsc",
+    "method": "feddiverse",
+    "n": 3,
+    "seeds": [
+      42,
+      3407,
+      2026
+    ],
+    "mean": 89.32702418506835,
+    "std_population": 2.0619002682573675
+  },
+  {
+    "dataset": "spawrious_gci",
+    "method": "random",
+    "n": 3,
+    "seeds": [
+      42,
+      3407,
+      2026
+    ],
+    "mean": 86.64563617245005,
+    "std_population": 2.9207033464418837
+  },
+  {
+    "dataset": "spawrious_gci",
+    "method": "feddiverse",
+    "n": 3,
+    "seeds": [
+      42,
+      3407,
+      2026
+    ],
+    "mean": 87.59200841219769,
+    "std_population": 0.6608730331217951
+  },
+  {
+    "dataset": "spawrious_gai",
+    "method": "random",
+    "n": 3,
+    "seeds": [
+      42,
+      3407,
+      2026
+    ],
+    "mean": 87.90746582544689,
+    "std_population": 2.125276859243716
+  },
+  {
+    "dataset": "spawrious_gai",
+    "method": "feddiverse",
+    "n": 3,
+    "seeds": [
+      42,
+      3407,
+      2026
+    ],
+    "mean": 88.48580441640378,
+    "std_population": 1.1446656707190987
+  },
+  {
+    "dataset": "waterbirds_dist",
+    "method": "random",
+    "n": 3,
+    "seeds": [
+      42,
+      3407,
+      2026
+    ],
+    "mean": 40.861889927310486,
+    "std_population": 1.1817037047498484
+  },
+  {
+    "dataset": "waterbirds_dist",
+    "method": "feddiverse",
+    "n": 3,
+    "seeds": [
+      42,
+      3407,
+      2026
+    ],
+    "mean": 48.442367601246104,
+    "std_population": 2.5404215623520394
+  },
+  {
+    "dataset": "spawrious_4",
+    "method": "random",
+    "n": 3,
+    "seeds": [
+      42,
+      3407,
+      2026
+    ],
+    "mean": 85.85699263932702,
+    "std_population": 1.224021737836257
+  },
+  {
+    "dataset": "spawrious_4",
+    "method": "feddiverse",
+    "n": 3,
+    "seeds": [
+      42,
+      3407,
+      2026
+    ],
+    "mean": 85.96214511041009,
+    "std_population": 1.2285301204571915
+  },
+  {
+    "dataset": "spawrious_gci_100",
+    "method": "random",
+    "n": 3,
+    "seeds": [
+      42,
+      3407,
+      2026
+    ],
+    "mean": 85.2260778128286,
+    "std_population": 1.4244182107406995
+  },
+  {
+    "dataset": "spawrious_gci_100",
+    "method": "feddiverse",
+    "n": 3,
+    "seeds": [
+      42,
+      3407,
+      2026
+    ],
+    "mean": 90.53627760252367,
+    "std_population": 1.241957077919841
+  }
+]

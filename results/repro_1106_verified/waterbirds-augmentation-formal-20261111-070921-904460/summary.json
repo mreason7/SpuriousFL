@@ -1,0 +1,110 @@
+[
+  {
+    "dataset": "waterbirds_dist",
+    "method": "random",
+    "seed": 42,
+    "checkpoint": "/root/SpuriousFL/checkpoints/20261111-070927",
+    "log": "/root/SpuriousFL/run_logs/waterbirds-augmentation-formal-20261111-070921-904460/waterbirds_dist_random_seed42.log",
+    "hashes": {
+      "data_manifest.sha256": "aeed2d11d36204bfb2f0d343ad9990ab5c8a955d2df88437a6e2f538e24810e0",
+      "initial_weights.sha256": "fd28da44d00bd83578a150c8b2ad9c62e2d7a01ae4c4887b90d2abd7f797bb9e"
+    },
+    "test_accuracy": 80.15188125647221,
+    "y1g0": 43.14641744548287,
+    "y1g1": 92.05607476635514,
+    "y0g0": 99.37915742793791,
+    "y0g1": 68.0709534368071,
+    "worst_group": 43.14641744548287,
+    "test_loss_legacy_normalization": 0.0168752728186324
+  },
+  {
+    "dataset": "waterbirds_dist",
+    "method": "feddiverse",
+    "seed": 42,
+    "checkpoint": "/root/SpuriousFL/checkpoints/20261111-082846",
+    "log": "/root/SpuriousFL/run_logs/waterbirds-augmentation-formal-20261111-070921-904460/waterbirds_dist_feddiverse_seed42.log",
+    "hashes": {
+      "data_manifest.sha256": "aeed2d11d36204bfb2f0d343ad9990ab5c8a955d2df88437a6e2f538e24810e0",
+      "initial_weights.sha256": "fd28da44d00bd83578a150c8b2ad9c62e2d7a01ae4c4887b90d2abd7f797bb9e"
+    },
+    "test_accuracy": 82.67172937521575,
+    "y1g0": 55.45171339563863,
+    "y1g1": 92.5233644859813,
+    "y0g0": 98.66962305986696,
+    "y0g1": 71.61862527716187,
+    "worst_group": 55.45171339563863,
+    "test_loss_legacy_normalization": 0.015106146631156078
+  },
+  {
+    "dataset": "waterbirds_dist",
+    "method": "random",
+    "seed": 3407,
+    "checkpoint": "/root/SpuriousFL/checkpoints/20261111-094819",
+    "log": "/root/SpuriousFL/run_logs/waterbirds-augmentation-formal-20261111-070921-904460/waterbirds_dist_random_seed3407.log",
+    "hashes": {
+      "data_manifest.sha256": "c2edbca26f66635afe4fda79d80d06a3c6a20f1837bd3a3e64dcb2f64a1f4766",
+      "initial_weights.sha256": "74273569d66db351e7ab224ee7f752d2f79f887204fadf20b2c4896b8a5e5afc"
+    },
+    "test_accuracy": 78.63306869175008,
+    "y1g0": 42.834890965732086,
+    "y1g1": 93.45794392523365,
+    "y0g0": 99.33481152993348,
+    "y0g1": 63.90243902439025,
+    "worst_group": 42.834890965732086,
+    "test_loss_legacy_normalization": 0.018191671670820534
+  },
+  {
+    "dataset": "waterbirds_dist",
+    "method": "feddiverse",
+    "seed": 3407,
+    "checkpoint": "/root/SpuriousFL/checkpoints/20261111-110621",
+    "log": "/root/SpuriousFL/run_logs/waterbirds-augmentation-formal-20261111-070921-904460/waterbirds_dist_feddiverse_seed3407.log",
+    "hashes": {
+      "data_manifest.sha256": "c2edbca26f66635afe4fda79d80d06a3c6a20f1837bd3a3e64dcb2f64a1f4766",
+      "initial_weights.sha256": "74273569d66db351e7ab224ee7f752d2f79f887204fadf20b2c4896b8a5e5afc"
+    },
+    "test_accuracy": 80.82499137038316,
+    "y1g0": 55.9190031152648,
+    "y1g1": 93.45794392523365,
+    "y0g0": 98.66962305986696,
+    "y0g1": 66.47450110864744,
+    "worst_group": 55.9190031152648,
+    "test_loss_legacy_normalization": 0.01608106725992912
+  },
+  {
+    "dataset": "waterbirds_dist",
+    "method": "random",
+    "seed": 2026,
+    "checkpoint": "/root/SpuriousFL/checkpoints/20261111-122606",
+    "log": "/root/SpuriousFL/run_logs/waterbirds-augmentation-formal-20261111-070921-904460/waterbirds_dist_random_seed2026.log",
+    "hashes": {
+      "data_manifest.sha256": "a33460d393f39a404f3d4b70d9e815919b093820b5c5a32e453a5c79a2f1b579",
+      "initial_weights.sha256": "9f09d8e05672582a6fb171362c222710808b0b3f0e482ad1b4050f3c7d560e82"
+    },
+    "test_accuracy": 78.51225405591991,
+    "y1g0": 41.27725856697819,
+    "y1g1": 93.14641744548287,
+    "y0g0": 99.15742793791574,
+    "y0g1": 64.30155210643015,
+    "worst_group": 41.27725856697819,
+    "test_loss_legacy_normalization": 0.01803950960067971
+  },
+  {
+    "dataset": "waterbirds_dist",
+    "method": "feddiverse",
+    "seed": 2026,
+    "checkpoint": "/root/SpuriousFL/checkpoints/20261111-134416",
+    "log": "/root/SpuriousFL/run_logs/waterbirds-augmentation-formal-20261111-070921-904460/waterbirds_dist_feddiverse_seed2026.log",
+    "hashes": {
+      "data_manifest.sha256": "a33460d393f39a404f3d4b70d9e815919b093820b5c5a32e453a5c79a2f1b579",
+      "initial_weights.sha256": "9f09d8e05672582a6fb171362c222710808b0b3f0e482ad1b4050f3c7d560e82"
+    },
+    "test_accuracy": 81.37728684846392,
+    "y1g0": 49.68847352024922,
+    "y1g1": 92.5233644859813,
+    "y0g0": 98.8470066518847,
+    "y0g1": 69.7560975609756,
+    "worst_group": 49.68847352024922,
+    "test_loss_legacy_normalization": 0.01584115648088597
+  }
+]

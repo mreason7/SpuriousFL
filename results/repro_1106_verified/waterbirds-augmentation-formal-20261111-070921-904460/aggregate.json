@@ -1,0 +1,26 @@
+[
+  {
+    "dataset": "waterbirds_dist",
+    "method": "random",
+    "n": 3,
+    "seeds": [
+      42,
+      3407,
+      2026
+    ],
+    "mean": 42.41952232606438,
+    "std_population": 0.8176539848402727
+  },
+  {
+    "dataset": "waterbirds_dist",
+    "method": "feddiverse",
+    "n": 3,
+    "seeds": [
+      42,
+      3407,
+      2026
+    ],
+    "mean": 53.68639667705088,
+    "std_population": 2.833388089229961
+  }
+]
