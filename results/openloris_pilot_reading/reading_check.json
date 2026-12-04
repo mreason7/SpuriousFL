@@ -1,0 +1,136 @@
+{
+  "manifest_sha256": "4b7ac1d8572d17ca1b142817be9521c4578484593d3c02f661f8568997918d28",
+  "splits": {
+    "train": {
+      "images": 2060,
+      "instances": [
+        "bottle_01",
+        "bottle_02",
+        "bowl_01",
+        "bowl_02",
+        "bowl_03"
+      ],
+      "counts_00_01_10_11": [
+        412,
+        412,
+        618,
+        618
+      ]
+    },
+    "val": {
+      "images": 824,
+      "instances": [
+        "bottle_03",
+        "bowl_04"
+      ],
+      "counts_00_01_10_11": [
+        206,
+        206,
+        206,
+        206
+      ]
+    },
+    "test": {
+      "images": 96,
+      "instances": [
+        "bottle_04",
+        "bowl_05"
+      ],
+      "counts_00_01_10_11": [
+        24,
+        24,
+        24,
+        24
+      ]
+    }
+  },
+  "cross_split_overlap": {
+    "train-val": {
+      "instances": [],
+      "identical_RGB": 0
+    },
+    "train-test": {
+      "instances": [],
+      "identical_RGB": 0
+    },
+    "val-test": {
+      "instances": [],
+      "identical_RGB": 0
+    }
+  },
+  "ordered_path_sha256_digest": "4e956031c3df96cbc649636609216203bac78b578fb64b0d6951af4495e844b1",
+  "native_image_formats": {
+    "(424, 240, 'RGB')": 2980
+  },
+  "batch": {
+    "shape": [
+      4,
+      3,
+      224,
+      224
+    ],
+    "dtype": "torch.float32",
+    "split": "train",
+    "indices": [
+      0,
+      1030,
+      136,
+      1166
+    ],
+    "y": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "a": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "sources": [
+      {
+        "pilot_split": "train",
+        "relative_path": "train/illumination/segment1/bottle_01/frame0008.jpg",
+        "instance": "bottle_01",
+        "category": "bottle",
+        "y": "0",
+        "source_segment": "1",
+        "light": "strong",
+        "a": "0"
+      },
+      {
+        "pilot_split": "train",
+        "relative_path": "train/illumination/segment7/bottle_01/frame0008.jpg",
+        "instance": "bottle_01",
+        "category": "bottle",
+        "y": "0",
+        "source_segment": "7",
+        "light": "weak",
+        "a": "1"
+      },
+      {
+        "pilot_split": "train",
+        "relative_path": "train/illumination/segment1/bowl_01/frame0008.jpg",
+        "instance": "bowl_01",
+        "category": "bowl",
+        "y": "1",
+        "source_segment": "1",
+        "light": "strong",
+        "a": "0"
+      },
+      {
+        "pilot_split": "train",
+        "relative_path": "train/illumination/segment7/bowl_01/frame0020.jpg",
+        "instance": "bowl_01",
+        "category": "bowl",
+        "y": "1",
+        "source_segment": "7",
+        "light": "weak",
+        "a": "1"
+      }
+    ]
+  },
+  "torch": "2.12.0+cpu"
+}
