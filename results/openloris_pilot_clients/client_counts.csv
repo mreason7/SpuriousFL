@@ -1,0 +1,7 @@
+scenario,client,bottle_strong,bottle_weak,bowl_strong,bowl_weak,total
+balanced,0,137,137,206,206,686
+balanced,1,138,138,206,206,688
+balanced,2,137,137,206,206,686
+opposed,0,206,68,137,275,686
+opposed,1,69,207,275,137,688
+opposed,2,137,137,206,206,686

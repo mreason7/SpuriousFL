@@ -12,3 +12,14 @@ python -m tools.check_openloris_pilot
 ```
 
 读取器返回 `index, x, (y, a)`。本次检查使用全幅等比缩放、黑边填充至 224×224 和取值范围 [0, 1] 的 RGB 张量。逐集合计数、实物编号、跨集合重复检查和批次形状保存在 `results/openloris_pilot_reading/reading_check.json`，同目录的 `four_groups.jpg` 是从该批张量生成的核验图。
+
+## 第三步：三客户端划分
+
+在仓库根目录执行 `python -m tools.check_openloris_clients` 可重建并核验两套划分。每套使用相同的 2,060 张训练帧。按完整的“实物实例 × 原始片段”分配，`client_segments.csv` 记录 30 个片段各自的去向。三个客户端均看到五个训练实物的不同片段。验证与测试继续按第二步留出的实物评估。
+
+- `balanced` 用于对照。每个客户端内，瓶子和碗各自都有一半帧处于强光。
+- `opposed` 用于观察方向相反的局部偏差。客户端 0 和 1 交换四个完整片段，共 276 帧。客户端 0 的瓶子更常见于强光，客户端 1 的碗更常见于强光。客户端 2 在两套划分中使用同一批图片。
+
+每个客户端在两种条件下的帧数、每个实物的帧数和两档光照的总数均相同。全体训练图片合并后依然是两类各自强弱光各半。实验用公开素材模拟客户端，实物在训练客户端间共享，片段的视角与背景也可能有差异。
+
+在 `results/openloris_pilot_clients/` 中，`client_counts.csv` 是实际加载得到的四组计数，`train_clients.csv` 逐帧给出两套条件下的归属，`partition_check.json` 记录交叉核对结果。训练代码后续可调用 `split_openloris_pilot(dataset, plan, scenario)` 取得按客户端 0、1、2 排列的三个 `SubsetDataset`。

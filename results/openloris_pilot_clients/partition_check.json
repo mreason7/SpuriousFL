@@ -1,0 +1,65 @@
+{
+  "manifest_sha256": "4b7ac1d8572d17ca1b142817be9521c4578484593d3c02f661f8568997918d28",
+  "training_images": 2060,
+  "excluded_holdout_frames": 920,
+  "training_instances": [
+    "bottle_01",
+    "bottle_02",
+    "bowl_01",
+    "bowl_02",
+    "bowl_03"
+  ],
+  "changed_owner_frames": 276,
+  "changed_segments": [
+    [
+      "bottle_01",
+      3
+    ],
+    [
+      "bottle_01",
+      8
+    ],
+    [
+      "bowl_02",
+      2
+    ],
+    [
+      "bowl_02",
+      9
+    ]
+  ],
+  "instances_per_client_in_both_scenarios": [
+    {
+      "bottle_02": 136,
+      "bowl_03": 136,
+      "bottle_01": 138,
+      "bowl_02": 138,
+      "bowl_01": 138
+    },
+    {
+      "bowl_01": 136,
+      "bottle_02": 138,
+      "bowl_03": 138,
+      "bottle_01": 138,
+      "bowl_02": 138
+    },
+    {
+      "bottle_01": 136,
+      "bowl_02": 136,
+      "bowl_01": 138,
+      "bottle_02": 138,
+      "bowl_03": 138
+    }
+  ],
+  "opposed_strong_fraction_bottle_minus_bowl": [
+    0.41930054567358793,
+    -0.41747572815533984,
+    0.0
+  ],
+  "global_counts_00_01_10_11": [
+    412,
+    412,
+    618,
+    618
+  ]
+}
