@@ -1,4 +1,6 @@
 from src.datasets.adult import Adult
+from src.datasets.openloris_clients import split_openloris_pilot
+from src.datasets.openloris_pilot import OpenLORISPilot
 from src.datasets.celeba import CelebA, data_transforms_celeba, split_data_celeba
 from src.datasets.fairface import FairFace, data_transforms_fairface, split_data_fairface
 from src.datasets.fmow import FMOW, data_transforms_fmow
@@ -29,6 +31,11 @@ def load_data(dataset_mode="CIFAR10", val_split=False, val_ratio=0.2, conf={}):
     if "seed" not in conf.keys():
         conf["seed"] = None
 
+    if dataset_mode == "OpenLORISPilot":
+        opt = conf["dataset_options"]
+        return tuple(OpenLORISPilot("./datasets/openloris_pilot", "conf/openloris/pilot_manifest.csv",
+                                    split, input_size=opt["input_size"], normalize=opt["norm"])
+                     for split in ("train", "val", "test"))
     if dataset_mode == "CIFAR10":
         train_tr_list, test_tr_list = data_transforms_cifar10(conf)
         trainset = CIFAR10(
@@ -273,6 +280,9 @@ def split_data(ds, conf):
             dirichlet_alpha=conf["dataset_options"]["dirichlet_alpha"],
         )
         
+    elif dataset_mode == "OpenLORISPilot":
+        ds_split = split_openloris_pilot(ds, "conf/openloris/client_segments.csv",
+                                         conf["dataset_options"]["split_mode"])
     elif dataset_mode == "WaterBirds":
         ds_split = split_data_waterbirds(
             ds,

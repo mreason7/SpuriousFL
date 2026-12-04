@@ -1,4 +1,5 @@
 """Unified author-email protocol; launched once per dataset/method/seed."""
+import csv
 import functools
 import hashlib
 import json
@@ -21,6 +22,8 @@ def digest(value):
 
 
 def members(dataset):
+    if isinstance(dataset, entry.data_preparation.OpenLORISPilot):
+        return [[r["relative_path"], int(r["y"]), int(r["a"])] for r in dataset.rows]
     if dataset.__class__.__name__ == 'CMNIST':
         return [[i, int(y), int(g)] for i, (y, g) in enumerate(
             zip(dataset.subset.targets, dataset.subset.attr))]
@@ -44,13 +47,21 @@ def load_data(*args, **kwargs):
 
     spawrious.get_dataset = get_dataset
     result = author.original_load(*args, **kwargs)
+    loaded['validation'] = result[1]
     loaded['test'] = result[2]
     return result
 
 
 def split_data(dataset, conf):
     clients = author.original_split(dataset, conf)
-    expected = split_mode_to_matrix(conf)
+    if conf['dataset_options']['name'] == 'OpenLORISPilot':
+        with open('results/openloris_pilot_clients/client_counts.csv', newline='') as f:
+            rows = sorted((r for r in csv.DictReader(f) if r['scenario'] == conf['dataset_options']['split_mode']),
+                          key=lambda r: int(r['client']))
+        expected = [[[int(r['bottle_strong']), int(r['bottle_weak'])],
+                     [int(r['bowl_strong']), int(r['bowl_weak'])]] for r in rows]
+    else:
+        expected = split_mode_to_matrix(conf)
     num_clients = conf['dataset_options']['num_clients']
     if len(clients) != num_clients or len(expected) != num_clients:
         raise RuntimeError('Client count differs from the configured split')
@@ -69,7 +80,7 @@ def split_data(dataset, conf):
         if counts != expected[cid]:
             raise RuntimeError(f'Incorrect client matrix {cid}: {counts}')
         manifest.append(dict(cid=cid, counts=counts, samples=rows))
-    if conf['dataset_options']['name'] in ('Spawrious', 'WaterBirds') and seen & {r[0] for r in test_members}:
+    if conf['dataset_options']['name'] in ('Spawrious', 'WaterBirds', 'OpenLORISPilot') and seen & {r[0] for r in test_members}:
         raise RuntimeError('Train/test overlap')
     total = sum(len(c) for c in clients)
     expected_total = sum(sum(map(sum, matrix)) for matrix in expected)
@@ -125,10 +136,11 @@ def train(conf, conf_name):
     output = Path('checkpoints') / conf['exp_id']
     if not (output / 'final/torchmodel.pt').is_file():
         raise RuntimeError('Missing final model')
-    loader = entry.data_preparation.preprocess_data(loaded['test'], conf, shuffle=False)
+    evaluation_split = 'validation' if conf_name == 'openloris_opposed_smoke' else 'test'
+    loader = entry.data_preparation.preprocess_data(loaded[evaluation_split], conf, shuffle=False)
     loss, accuracy, groups = author.optim_utils.evaluate(model, loader, conf)
-    metrics = dict(test_accuracy=accuracy, **groups, test_loss_legacy_normalization=loss)
-    (output / 'final_test_metrics.json').write_text(json.dumps(metrics, indent=2))
+    metrics = {f'{evaluation_split}_accuracy': accuracy, **groups, f'{evaluation_split}_loss_legacy_normalization': loss}
+    (output / f'final_{evaluation_split}_metrics.json').write_text(json.dumps(metrics, indent=2))
     source_files = ['train_email_four.py', 'src/author_protocol.py', 'src/author_random.py',
                     'flower_train.py', 'src/flower_client.py', 'src/flower_strategy.py',
                     'src/flower_manager.py', 'src/datasets/cmnist.py',
@@ -141,9 +153,16 @@ def train(conf, conf_name):
         client_order='numeric candidate IDs and aggregation order',
         pretrained_assumption=True, data_order='sorted Spawrious filenames',
         evaluation='final checkpoint; periodic evaluation uses test copy, no checkpoint selection')
+    if conf['dataset_options']['name'] == 'OpenLORISPilot':
+        provenance.update(data_order='fixed OpenLORIS manifest with instance-disjoint splits',
+                          evaluation=f'periodic validation; fixed final checkpoint on {evaluation_split}')
+        for p in ('src/datasets/openloris_pilot.py', 'src/datasets/openloris_clients.py',
+                  'src/datasets/data_preparation.py', 'src/utils.py', f'conf/{conf_name}.yaml',
+                  'conf/openloris/client_segments.csv', 'conf/openloris/pilot_manifest.csv'):
+            provenance['code_sha256'][p] = hashlib.sha256(Path(p).read_bytes()).hexdigest()
     (output / 'unified_protocol.json').write_text(json.dumps(provenance, indent=2))
     entry.utils.save_config(conf, str(output / 'config.yaml'))
-    print('FINAL_TEST_METRICS', json.dumps(metrics), flush=True)
+    print(f'FINAL_{evaluation_split.upper()}_METRICS', json.dumps(metrics), flush=True)
     return model
 
 

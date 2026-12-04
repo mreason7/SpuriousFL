@@ -1,0 +1,22 @@
+defaults:
+  - spawrious_gai_author
+  - _self_
+seed: 42
+dataset_options:
+  name: OpenLORISPilot
+  split_mode: opposed
+  num_clients: 3
+  num_targets: 2
+  num_groups: 2
+  input_size: 224
+  norm: true
+server_opt:
+  rounds: 3
+  num_active_clients: 2
+  client_info: groupweights_triplets_Npredicted
+client_opt:
+  num_workers: 0
+machine:
+  client_resources:
+    num_gpus: 1
+    num_cpus: 2
