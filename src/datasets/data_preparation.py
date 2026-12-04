@@ -13,7 +13,6 @@ from src.baseline_validation import enabled as research_enabled
 
 from src.datasets.cifar import CIFAR10, data_transforms_cifar10, cifar_split_data
 from src.datasets.waterbrids import WaterBirds, data_transforms_waterbirds, split_data_waterbirds
-from src.datasets.stacked_mnist import StackedMNIST, _data_transforms_mnist, split_stackedmnist_data
 from src.datasets.dataset_utils import SubsetDataset, compute_forgetting, count_groups, select_forgettables
 from src.optimizers.dataloaders import WeightedDataLoader
 from src.datasets.cmnist import CMNIST, data_transforms_cmnist
@@ -100,6 +99,7 @@ def load_data(dataset_mode="CIFAR10", val_split=False, val_ratio=0.2, conf={}):
         return trainset, valset, testset
 
     if dataset_mode == "StackedMNIST":
+        from src.datasets.stacked_mnist import StackedMNIST, _data_transforms_mnist
         ds_opt = conf['dataset_options']
         mean = (0.1307, 0.1307, 0.1307)
         std = (0.3081, 0.3081, 0.3081)
@@ -289,6 +289,7 @@ def split_data(ds, conf):
             conf
         )
     elif dataset_mode == "StackedMNIST":
+        from src.datasets.stacked_mnist import split_stackedmnist_data
         ds_split = \
             split_stackedmnist_data(
                 ds, conf['dataset_options']['split_mode'], conf['dataset_options']['num_clients'],

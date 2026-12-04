@@ -13,6 +13,7 @@ dataset_options:
 server_opt:
   rounds: 3
   num_active_clients: 2
+  selector_mode: guarded
   client_info: groupweights_triplets_Npredicted
 client_opt:
   num_workers: 0
