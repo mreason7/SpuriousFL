@@ -1,0 +1,135 @@
+{
+  "run": "20261204-080559",
+  "code_commit": "131f33e22f9517d971e6be3f58d1ea697c984c06",
+  "server_directory": "/root/openloris-step4-XxGmRDSi",
+  "seed": 42,
+  "scenario": "opposed",
+  "selector": "guarded",
+  "events": [
+    {
+      "round": 1,
+      "phase": "configured",
+      "client_ids": [
+        "0",
+        "1",
+        "2"
+      ],
+      "metadata_only": false
+    },
+    {
+      "round": 1,
+      "phase": "aggregated",
+      "model_update": true
+    },
+    {
+      "round": 2,
+      "phase": "configured",
+      "client_ids": [
+        "0",
+        "1",
+        "2"
+      ],
+      "metadata_only": true
+    },
+    {
+      "round": 2,
+      "phase": "aggregated",
+      "model_update": false
+    },
+    {
+      "round": 3,
+      "phase": "configured",
+      "client_ids": [
+        "1",
+        "2"
+      ],
+      "metadata_only": false
+    },
+    {
+      "round": 3,
+      "phase": "aggregated",
+      "model_update": true
+    }
+  ],
+  "matrices": {
+    "0": {
+      "true": [
+        206,
+        68,
+        137,
+        275
+      ],
+      "predicted": [
+        274,
+        0,
+        412,
+        0
+      ],
+      "DHT": {
+        "CI": 0.029391516494895797,
+        "AI": 1.000000001442695,
+        "SC": 0.0
+      }
+    },
+    "1": {
+      "true": [
+        69,
+        207,
+        275,
+        137
+      ],
+      "predicted": [
+        276,
+        0,
+        412,
+        0
+      ],
+      "DHT": {
+        "CI": 0.02837328200634548,
+        "AI": 1.000000001442695,
+        "SC": 0.0
+      }
+    },
+    "2": {
+      "true": [
+        137,
+        137,
+        206,
+        206
+      ],
+      "predicted": [
+        274,
+        0,
+        412,
+        0
+      ],
+      "DHT": {
+        "CI": 0.029391516494895797,
+        "AI": 1.000000001442695,
+        "SC": 0.0
+      }
+    }
+  },
+  "final_validation": {
+    "validation_accuracy": 98.30097087378641,
+    "y0g0": 100.0,
+    "y1g0": 99.51456310679612,
+    "y0g1": 93.68932038834951,
+    "y1g1": 100.0,
+    "worst_group": 93.68932038834951,
+    "validation_loss_legacy_normalization": 0.018688630348849065
+  },
+  "verified_files_sha256": {
+    "client_info.json": "3e1cc371cec28f4690bab75596be05b36540b8774ba10cb9a75d0a2285b54bb2",
+    "client_weights.csv": "96da2c074a14554aa6c0b7d4c9f9ebec0c08452d1671324e43d6c424afa3a380",
+    "config.yaml": "586dd85c06474dfead8fc519b84b5a4299a0c6b93d6e0a605e4cc4dfbabf2b7b",
+    "data_manifest.json": "9fbbb82b91e2b5e69e12d2e58254a84ad303cfdda197ae48da4e422a4cf731ca",
+    "data_manifest.sha256": "672a689f26f05b31df74389ea0b81c145736b7ba0bf3c7a233157ad6af3c2eef",
+    "final/torchmodel.pt": "af264c20cb5b6dff9515d75b91914551416d669fdd83db64ab42192ff571209d",
+    "final_validation_metrics.json": "dceec036f8fbac16170549c8d571c97ec9bd77225d24e7b28e4696223115888c",
+    "initial_weights.sha256": "1447cfe0b5937a099c488f9d95f2f12645c9c8ea6461f76529b89bb0f2b9fc48",
+    "schedule.jsonl": "e04daa22a8041e552a23218243e15f8966ef450dc1de36b493dc40775df01de6",
+    "unified_protocol.json": "a8e13e8cfb5d7cf83885436be79d21314010ee62562583f44f77f826c7f99d85",
+    "training.log": "9acacec118a9a2c8e68b92cd3c4871bb5c67e3f60050d7bfa98093a8825c9fc6"
+  }
+}
