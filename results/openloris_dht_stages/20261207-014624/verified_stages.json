@@ -1,0 +1,261 @@
+{
+  "run": "20261207-014624",
+  "server_directory": "/root/openloris-step5-2ieZrE1D",
+  "training_commit": "ecc8f22809741f86ef2cb8d37ab18da123a4a2b6",
+  "same_as_step4": {
+    "data_manifest.sha256": true,
+    "initial_weights.sha256": true,
+    "final_validation_metrics.json": false,
+    "schedule.jsonl": true,
+    "final/torchmodel.pt": false
+  },
+  "clients": {
+    "0": {
+      "matches_step4_prediction": true,
+      "counts": {
+        "0": {
+          "biased": [
+            274,
+            0
+          ],
+          "assigned": [
+            274,
+            0
+          ]
+        },
+        "1": {
+          "biased": [
+            412,
+            0
+          ],
+          "assigned": [
+            412,
+            0
+          ]
+        }
+      },
+      "raw_audit": {
+        "classes": {
+          "0": {
+            "assigned": [
+              [
+                206,
+                0
+              ],
+              [
+                68,
+                0
+              ]
+            ],
+            "biased": [
+              [
+                206,
+                0
+              ],
+              [
+                68,
+                0
+              ]
+            ]
+          },
+          "1": {
+            "assigned": [
+              [
+                137,
+                0
+              ],
+              [
+                275,
+                0
+              ]
+            ],
+            "biased": [
+              [
+                137,
+                0
+              ],
+              [
+                275,
+                0
+              ]
+            ]
+          }
+        },
+        "pivot": 0,
+        "pivot_scores": {
+          "0": 1.0,
+          "1": 1.0
+        }
+      }
+    },
+    "1": {
+      "matches_step4_prediction": true,
+      "counts": {
+        "0": {
+          "biased": [
+            276,
+            0
+          ],
+          "assigned": [
+            276,
+            0
+          ]
+        },
+        "1": {
+          "biased": [
+            412,
+            0
+          ],
+          "assigned": [
+            412,
+            0
+          ]
+        }
+      },
+      "raw_audit": {
+        "classes": {
+          "0": {
+            "assigned": [
+              [
+                69,
+                0
+              ],
+              [
+                207,
+                0
+              ]
+            ],
+            "biased": [
+              [
+                69,
+                0
+              ],
+              [
+                207,
+                0
+              ]
+            ]
+          },
+          "1": {
+            "assigned": [
+              [
+                275,
+                0
+              ],
+              [
+                137,
+                0
+              ]
+            ],
+            "biased": [
+              [
+                275,
+                0
+              ],
+              [
+                137,
+                0
+              ]
+            ]
+          }
+        },
+        "pivot": 0,
+        "pivot_scores": {
+          "0": 1.0,
+          "1": 1.0
+        }
+      }
+    },
+    "2": {
+      "matches_step4_prediction": true,
+      "counts": {
+        "0": {
+          "biased": [
+            274,
+            0
+          ],
+          "assigned": [
+            274,
+            0
+          ]
+        },
+        "1": {
+          "biased": [
+            412,
+            0
+          ],
+          "assigned": [
+            412,
+            0
+          ]
+        }
+      },
+      "raw_audit": {
+        "classes": {
+          "0": {
+            "assigned": [
+              [
+                137,
+                0
+              ],
+              [
+                137,
+                0
+              ]
+            ],
+            "biased": [
+              [
+                137,
+                0
+              ],
+              [
+                137,
+                0
+              ]
+            ]
+          },
+          "1": {
+            "assigned": [
+              [
+                206,
+                0
+              ],
+              [
+                206,
+                0
+              ]
+            ],
+            "biased": [
+              [
+                206,
+                0
+              ],
+              [
+                206,
+                0
+              ]
+            ]
+          }
+        },
+        "pivot": 0,
+        "pivot_scores": {
+          "0": 1.0,
+          "1": 1.0
+        }
+      }
+    }
+  },
+  "sha256": {
+    "client_info.json": "68c71b9cfe894de6039f3809bb17b891b63bd3248b8baf00b0ca911cad5cbd00",
+    "client_weights.csv": "96da2c074a14554aa6c0b7d4c9f9ebec0c08452d1671324e43d6c424afa3a380",
+    "config.yaml": "79e8b91b9298fb0620268a310943ec57197e23d920de3ad117ddbaa7a6240d18",
+    "data_manifest.json": "9fbbb82b91e2b5e69e12d2e58254a84ad303cfdda197ae48da4e422a4cf731ca",
+    "data_manifest.sha256": "672a689f26f05b31df74389ea0b81c145736b7ba0bf3c7a233157ad6af3c2eef",
+    "final/torchmodel.pt": "482ea478d391a28123b6f29b4337a122b36f393180a62050efde8ace2432b89e",
+    "final_validation_metrics.json": "493a05c0f64484710d781174e2e860fa05f251835b3573ec58050195eacc1d61",
+    "initial_weights.sha256": "1447cfe0b5937a099c488f9d95f2f12645c9c8ea6461f76529b89bb0f2b9fc48",
+    "schedule.jsonl": "e04daa22a8041e552a23218243e15f8966ef450dc1de36b493dc40775df01de6",
+    "unified_protocol.json": "f1e1887256defdd2db81f836ea440bf719b62c39ab7d1ba4589b510a0b8f8b69",
+    "training.log": "8373d84ff3873080127585dee6476f2d9bc0517fc165421b07ffbe28759a4e88"
+  }
+}
