@@ -296,6 +296,7 @@ class FlowerClient(fl.client.NumPyClient):
 
         # ==============================================
         #log(INFO, "Training biased model")
+        early_datasets = {}
         if self.conf["server_opt"]["multiclass"] and self.conf["dataset_options"]["num_targets"]>2:
             # Train one biased classifier for each class in an one-vs-rest manner
             error_data_list = []
@@ -365,8 +366,11 @@ class FlowerClient(fl.client.NumPyClient):
             opt = subpopbench.get_base_optimizer(model.parameters(), self.conf)
 
             record_errors = None
+            curve = None
+            capture_transfer = diagnostics is not None and self.conf["server_opt"].get("dht_transfer_audit", False)
             if diagnostics is not None and self.conf["server_opt"].get("dht_error_curve", False):
                 curve = diagnostics["biased_error_curve"] = {}
+            if curve is not None or capture_transfer:
                 # The pilot decodes images deterministically. A private generator
                 # keeps evaluation loader seeds out of the training RNG stream.
                 audit_loader = torch.utils.data.DataLoader(
@@ -375,8 +379,14 @@ class FlowerClient(fl.client.NumPyClient):
                 )
 
                 def record_errors(completed_updates):
+                    capture_now = capture_transfer and completed_updates in (0, 1, 3)
+                    if curve is None and not capture_now:
+                        return
                     predictions = biased_prediction(model, audit_loader, device, verbose=0)
-                    curve[str(completed_updates)] = error_tables(predictions)
+                    if capture_now:
+                        early_datasets[completed_updates] = predictions
+                    if curve is not None:
+                        curve[str(completed_updates)] = error_tables(predictions)
                     model.train()
 
             training(
@@ -398,12 +408,28 @@ class FlowerClient(fl.client.NumPyClient):
                 batch_size=self.conf["client_opt"]["batch_size"],
             )
             error_dataset = biased_prediction(model, train_loader, device, verbose=0)
-            if record_errors is not None:
+            if curve is not None:
                 curve[str(self.conf["client_opt"]["biased_trainer_steps"] + 1)] = error_tables(error_dataset)
             splits = split_by_class(error_dataset)
-        # ==============================================
-        #log(INFO, "Train Left-Right classifier")
+        if early_datasets:
+            transfers = diagnostics["early_transfers"] = {}
+            devices = [device] if device.type == "cuda" else []
+            for step, dataset in early_datasets.items():
+                # Match the normal head's initialization and sampling RNG at
+                # each step, and preserve the original endpoint training path.
+                with torch.random.fork_rng(devices=devices):
+                    record = {}
+                    self._assign_pseudo_groups(model, split_by_class(dataset), device, record)
+                    transfers[str(step)] = record
 
+        est_int_matrix = self._assign_pseudo_groups(model, splits, device, diagnostics)
+        m_true = matrix_to_list(gt_int_matrix.cpu().numpy())
+        m_pred = matrix_to_list(est_int_matrix.cpu().numpy())
+        log_msg = "True: " + str(m_true) + " Pred: " + str(m_pred)
+        log(INFO, log_msg)
+        return est_int_matrix.cpu().numpy()
+
+    def _assign_pseudo_groups(self, model, splits, device, diagnostics):
         train_idx = choose_pivot(splits, self.conf["server_opt"].get("pivot_mode", "legacy"))
         if research_enabled(self.conf):
             log(INFO, "DHT pivot cid=%s mode=%s class=%s pseudo_counts=%s", self.cid,
@@ -424,7 +450,7 @@ class FlowerClient(fl.client.NumPyClient):
 
         # ==============================================
         #log(INFO, "Estimate interaction matrix")
-        est_int_matrix = estimate_interaction_matrix(
+        return estimate_interaction_matrix(
             self.conf["dataset_options"]["num_targets"],
             self.conf["dataset_options"]["num_groups"],
             splits,
@@ -437,9 +463,3 @@ class FlowerClient(fl.client.NumPyClient):
             verbose=0,
             diagnostics=diagnostics,
         )
-
-        m_true = matrix_to_list(gt_int_matrix.cpu().numpy())
-        m_pred = matrix_to_list(est_int_matrix.cpu().numpy())
-        log_msg = "True: " + str(m_true) + " Pred: " + str(m_pred)
-        log(INFO, log_msg)
-        return est_int_matrix.cpu().numpy()
