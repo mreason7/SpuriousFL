@@ -10,6 +10,7 @@ from  src.optimizers import subpop_federated
 from src.optimizers.dataloaders import InfiniteDataLoader, WeightedDataLoader
 from src.optimizers.matrix_inference import biased_binary_prediction, biased_prediction, concat_error_predictions, estimate_interaction_matrix, ground_truth_matrix, split_by_class, train_left_right, training
 from src.utils import dict_to_matrix, list_to_matrix, log, matrix_to_list
+from src.optimizers.matrix_inference import error_tables
 from logging import ERROR, INFO
 import numpy as np
 import os
@@ -363,6 +364,21 @@ class FlowerClient(fl.client.NumPyClient):
             )
             opt = subpopbench.get_base_optimizer(model.parameters(), self.conf)
 
+            record_errors = None
+            if diagnostics is not None and self.conf["server_opt"].get("dht_error_curve", False):
+                curve = diagnostics["biased_error_curve"] = {}
+                # The pilot decodes images deterministically. A private generator
+                # keeps evaluation loader seeds out of the training RNG stream.
+                audit_loader = torch.utils.data.DataLoader(
+                    train_ds, shuffle=False, batch_size=self.conf["client_opt"]["batch_size"],
+                    generator=torch.Generator().manual_seed(0),
+                )
+
+                def record_errors(completed_updates):
+                    predictions = biased_prediction(model, audit_loader, device, verbose=0)
+                    curve[str(completed_updates)] = error_tables(predictions)
+                    model.train()
+
             training(
                 model,
                 train_loader,
@@ -370,7 +386,8 @@ class FlowerClient(fl.client.NumPyClient):
                 self.conf["client_opt"]["biased_trainer_steps"],
                 GCELoss(self.conf["client_opt"]["generalized_cross_entropy_q"]),
                 device,
-                verbose=0
+                verbose=0,
+                before_update=record_errors,
             )
 
             # ==============================================
@@ -381,6 +398,8 @@ class FlowerClient(fl.client.NumPyClient):
                 batch_size=self.conf["client_opt"]["batch_size"],
             )
             error_dataset = biased_prediction(model, train_loader, device, verbose=0)
+            if record_errors is not None:
+                curve[str(self.conf["client_opt"]["biased_trainer_steps"] + 1)] = error_tables(error_dataset)
             splits = split_by_class(error_dataset)
         # ==============================================
         #log(INFO, "Train Left-Right classifier")

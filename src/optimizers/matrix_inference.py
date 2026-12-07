@@ -34,12 +34,14 @@ def ground_truth_matrix(dataset, n_targets, n_groups, batch_size, num_workers=0,
     return m, y_weights, s_weights, y_array, s_array
 
 
-def training(model, loader, optimizer, steps, loss_fn, device, verbose=1):
+def training(model, loader, optimizer, steps, loss_fn, device, verbose=1, *, before_update=None):
     model.train()
     iterator = range(steps + 1)
     if verbose>0:
         iterator = tqdm(iterator, desc="Training Biased Classifier")
     for step in iterator:
+        if before_update is not None:
+            before_update(step)
         _, x, (targets, _) = next(loader)
         x = x.to(device)
         targets = targets.to(device)
@@ -217,3 +219,9 @@ def binary_group_confusion(groups, predictions):
     group_ids = groups.to(torch.int64)
     prediction_ids = predictions.to(torch.int64)
     return torch.bincount(2 * group_ids + prediction_ids, minlength=4).reshape(2, 2).tolist()
+
+
+def error_tables(error_dataset):
+    _, errors, targets, groups = error_dataset.tensors
+    return {str(int(y)): binary_group_confusion(groups[targets == y], errors[targets == y])
+            for y in torch.unique(targets)}
