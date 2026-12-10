@@ -4,7 +4,7 @@
 
 ## 目录与版本
 
-- 本地工作目录：`C:/Users/zy/.codex/worktrees/thesis-pilot/SpuriousFL-thesis-pilot`。
+- 本地工作目录：`D:/SpuriousFL`。
 - 活动分支：`codex/thesis-pilot`。
 - 个人远程仓库：`origin`，https://github.com/mreason7/SpuriousFL.git 。
 - 起点：`17e3510cc999f92cf4b2d9d1043cb5c09fd2c89e`（`repro/1106-snapshot`）。
@@ -25,7 +25,7 @@
 在本地 PowerShell 中：
 
 ```powershell
-cd C:\Users\zy\.codex\worktrees\thesis-pilot\SpuriousFL-thesis-pilot
+cd D:\SpuriousFL
 git status --short --branch
 git diff
 # 仅添加本次需要提交的具体代码、配置或小型结果文件：
