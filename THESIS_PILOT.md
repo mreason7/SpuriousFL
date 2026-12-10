@@ -1,0 +1,66 @@
+﻿# 开题预实验工作入口
+
+建立日期：2026-12-10。
+
+## 目录与版本
+
+- 本地工作目录：`C:/Users/zy/.codex/worktrees/thesis-pilot/SpuriousFL-thesis-pilot`。
+- 活动分支：`codex/thesis-pilot`。
+- 个人远程仓库：`origin`，https://github.com/mreason7/SpuriousFL.git 。
+- 起点：`17e3510cc999f92cf4b2d9d1043cb5c09fd2c89e`（`repro/1106-snapshot`）。
+- 原复现快照保留在 `D:/federated/FedDiverse/SpuriousFL-repro-1106`。
+- OpenLORIS 分支 `openloris-pilot` 和原目录保留归档，本轮停止推进。
+- 两个旧分支的离线 Git bundle：`C:/Users/zy/Documents/ChatGPT/毕业论文_开题/branch_archive_20261210/repro-openloris.bundle`。它仅保存 Git 管理的内容，不包含被忽略的数据或模型。
+
+## 当前状态
+
+这里只完成新工作分支和实验计划的建立，尚未实现冻结 CLIP 训练流程。继承的旧训练命令和 README 仍描述 MobileNetV2 复现，不应直接当成本次开题实验入口。
+
+本轮范围：WaterBirds + 冻结 CLIP ViT-B/16 + 轻量适配器与分类头。依次固定协议、缓存特征、运行 Local Only / FedAvg 随机选择 / FedDiverse 基线、诊断候选偏置方向、进行固定选择序列的去偏对照、补齐配对随机种子。
+
+详见 [开题预实验计划](docs/thesis/硕士论文开题预实验计划.md)。旧复现采用 FedAvgM，新主协议采用 FedAvg；新流程必须使用独立验证集选模，不能用测试集调参。旧成绩仅作为历史研究基础。
+
+## 本地更新
+
+在本地 PowerShell 中：
+
+```powershell
+cd C:\Users\zy\.codex\worktrees\thesis-pilot\SpuriousFL-thesis-pilot
+git status --short --branch
+git diff
+# 仅添加本次需要提交的具体代码、配置或小型结果文件：
+git add <具体文件路径>
+git commit -m "说明本次修改"
+git push -u origin codex/thesis-pilot
+```
+
+数据集、模型权重和特征缓存不通过 Git 传输。
+
+## 服务器首次建立工作目录
+
+确认本地新分支已成功推送后，在服务器执行。目标目录必须尚不存在；若已存在，应先检查其内容。
+
+```bash
+cd /root
+git clone --single-branch --branch codex/thesis-pilot https://github.com/mreason7/SpuriousFL.git SpuriousFL-thesis-pilot
+cd /root/SpuriousFL-thesis-pilot
+conda activate spurious
+git status --short --branch
+git rev-parse --short HEAD
+```
+
+服务器原目录 `/root/SpuriousFL` 保留。后续核验原始 WaterBirds 数据和环境后，再配置新目录的数据路径与 CLIP 依赖；现在无需重装环境或复制整个数据集。
+
+## 服务器后续更新
+
+确认服务器工作区干净，且没有实验正在使用即将更新的代码，再执行：
+
+```bash
+cd /root/SpuriousFL-thesis-pilot
+git status --short --branch
+git pull --ff-only origin codex/thesis-pilot
+git rev-parse HEAD
+conda activate spurious
+```
+
+若工作区有修改或拉取失败，先检查差异，不使用强制重置。每次实验记录当前提交哈希。服务器训练命令将在实现并核验新流程后补充。
