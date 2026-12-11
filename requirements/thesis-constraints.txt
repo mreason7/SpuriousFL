@@ -1,0 +1,5 @@
+# Preserve the existing, verified server numerical stack.
+torch==2.3.0
+torchvision==0.18.0
+numpy==1.26.4
+pandas==2.2.2
