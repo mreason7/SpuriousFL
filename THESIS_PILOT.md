@@ -76,3 +76,5 @@ FedAvg seed 42 已完成 200 轮训练；当前步骤见 [独立测试评价](do
 FedAvg seed 42 测试已完成并保存小型记录；下一步见 [Local Only 计算量匹配协议](docs/thesis/local_only_protocol_v1.md)。
 
 Local Only seed 42 已完成全部 30 个客户端训练；当前步骤见 [Local Only 独立测试评价](docs/thesis/local_seed42_evaluation.md)。
+
+Local Only 与 FedAvg 的 seed 42 测试对照已保存；下一步见 [FedDiverse DHT 准备协议](docs/thesis/feddiverse_dht_protocol_v1.md)。

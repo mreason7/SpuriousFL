@@ -1,0 +1,31 @@
+{
+  "source": "User-provided server Local Only test_results.json; experiment record",
+  "status": "PASS",
+  "method": "Local_Only_compute_matched",
+  "seed": 42,
+  "clients_evaluated": 30,
+  "test_samples_per_model": 5794,
+  "single_seed_only": true,
+  "aggregate": {
+    "avg_acc": {"mean": 0.8235646070647796, "std_across_clients_population": 0.028461096778056628, "min": 0.7644114601311702, "max": 0.8957542285122541},
+    "balanced_acc": {"mean": 0.7791117926472383, "std_across_clients_population": 0.03434767245531114, "min": 0.7232784880949914, "max": 0.8673014623094404},
+    "wga": {"mean": 0.49120268101576514, "std_across_clients_population": 0.11183644747168824, "min": 0.2616822429906542, "max": 0.7383177570093458},
+    "group_accuracy": {
+      "y0_p0": {"mean": 0.9900221729490022, "std_across_clients_population": 0.007378629735523987, "min": 0.9667405764966741, "max": 0.998669623059867},
+      "y0_p1": {"mean": 0.7278787878787879, "std_across_clients_population": 0.0674639422309246, "min": 0.5631929046563193, "max": 0.8957871396895787},
+      "y1_p0": {"mean": 0.4937694704049844, "std_across_clients_population": 0.11714804051337724, "min": 0.2616822429906542, "max": 0.7679127725856698},
+      "y1_p1": {"mean": 0.9047767393561786, "std_across_clients_population": 0.02488553042902762, "min": 0.8426791277258567, "max": 0.9454828660436138}
+    },
+    "min_of_mean_group_accuracy_diagnostic_only": 0.4937694704049844
+  },
+  "training_git_commit": "c41a55a7eeb419da1a604cb5800c56349fb649fa",
+  "evaluation_git_commit": "9850b27bc5d97aa10e9f419fccc738627c2ba601",
+  "client_test_results_sha256": "6a00963454c9973092ad5e347ffbb0fd2f87f0b4813e945edd370c9777bd1ed6",
+  "cache_meta_sha256": "15c4f6efb1638a2f4236b99b418eba47655cc3b232b5310367bb8a57c65597b6",
+  "initial_sha256": "fa8db6d8f634a7596a2e9b21cb7a494b925de519cc88cb7873dd4e6820fc4780",
+  "config_sha256": "a976389e8d91d70bbf13d5ab5a393044c9db6bb4ce8d902a4af35441a921b00f",
+  "schedule_sha256": "fa8c5679b7e48208f9c8246d6ff88b11cd43747335a99e51afa72440a489c10e",
+  "training_validation_checkpoint_wall_seconds": 49.809263952076435,
+  "uplink_training_payload_bytes": 0,
+  "downlink_training_payload_bytes": 0
+}
