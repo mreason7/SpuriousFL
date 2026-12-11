@@ -70,3 +70,5 @@ conda activate spurious
 CLIP 环境已在服务器检查通过；下一步见 [冻结 CLIP 特征缓存协议](docs/thesis/clip_feature_cache_v1.md)。
 
 下一步：[基线训练协议 v1](docs/thesis/baseline_protocol_v1.md)。
+
+FedAvg seed 42 已完成 200 轮训练；当前步骤见 [独立测试评价](docs/thesis/fedavg_seed42_evaluation.md)。
