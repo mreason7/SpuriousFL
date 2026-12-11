@@ -14,7 +14,7 @@
 
 ## 当前状态
 
-这里只完成新工作分支和实验计划的建立，尚未实现冻结 CLIP 训练流程。继承的旧训练命令和 README 仍描述 MobileNetV2 复现，不应直接当成本次开题实验入口。
+服务器已完成 seed 42 数据清单、CLIP 环境检查和全量冻结特征缓存。FedAvg 随机选择的训练入口与首版统一配置已加入，下一步执行自检和 5 轮试跑；Local Only 与 FedDiverse 尚待接入。继承的旧 README 仍描述 MobileNetV2 复现，本次以 docs/thesis 下的协议与 tools/thesis_* 入口为准。
 
 本轮范围：WaterBirds + 冻结 CLIP ViT-B/16 + 轻量适配器与分类头。依次固定协议、缓存特征、运行 Local Only / FedAvg 随机选择 / FedDiverse 基线、诊断候选偏置方向、进行固定选择序列的去偏对照、补齐配对随机种子。
 
@@ -68,3 +68,5 @@ conda activate spurious
 数据准备入口见 [WaterBirds 数据协议 v1](docs/thesis/waterbirds_protocol_v1.md)。
 
 CLIP 环境已在服务器检查通过；下一步见 [冻结 CLIP 特征缓存协议](docs/thesis/clip_feature_cache_v1.md)。
+
+下一步：[基线训练协议 v1](docs/thesis/baseline_protocol_v1.md)。
