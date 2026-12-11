@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "stage": "FedDiverse_CLIP_legacy_DHT_preparation",
+  "complete": true,
+  "smoke_only": false,
+  "clients_estimated": 30,
+  "seed": 42,
+  "warmup_validation": {
+    "avg_acc": 0.798999165971643,
+    "balanced_acc": 0.5483362747705276,
+    "class_recalls": [
+      0.9989281886387996,
+      0.09774436090225563
+    ]
+  },
+  "warmup_reconstruction_seconds": 1.5618063854053617,
+  "dht_estimation_seconds": 7.183331371285021,
+  "biased_steps_per_client_actual": 51,
+  "attribute_steps_per_client_actual": 11,
+  "extra_estimator_optimizer_steps": 1860,
+  "pivot_mode": "legacy",
+  "gce_q": 0.3,
+  "pseudo_attribute": "biased model correct/error, not named land/water",
+  "degenerate_pivot_client_ids": [
+    0,
+    5,
+    9,
+    12,
+    17,
+    20,
+    29
+  ],
+  "dht_row_sums_SC_AI_CI": [
+    3.6341771778070777,
+    22.22889389980948,
+    7.8497709799137
+  ],
+  "background_labels_read": false,
+  "test_evaluated": false,
+  "warmup_sha256": "3ffb060f7d13a66500d4f824b1a3414c8126993a3caa3200c869feb40bc480f5",
+  "client_dht_sha256": "abed7b3c49cb85eeda611e28d2bccf73e9a761bce6f2acc2a5f24d0fc03f8886",
+  "reference_dir": "/root/SpuriousFL-thesis-pilot/artifacts/thesis/fedavg_seed42_v1",
+  "reference_summary_sha256": "059932dfb825cc3cd6da73fdc77b705f7ed62f79c31a16c9bbf0d82b9f351f46",
+  "reference_history_sha256": "aa5a59814493d1103f1f41d18874fa4ae7e47ef4da22101a067bff30773e5d1f",
+  "initial_sha256": "fa8db6d8f634a7596a2e9b21cb7a494b925de519cc88cb7873dd4e6820fc4780",
+  "config_sha256": "a976389e8d91d70bbf13d5ab5a393044c9db6bb4ce8d902a4af35441a921b00f",
+  "cache_meta_sha256": "15c4f6efb1638a2f4236b99b418eba47655cc3b232b5310367bb8a57c65597b6",
+  "source_protocol_sha256": "8e8719a45dd421dfac2a852621719b15dcc94c93fcb6ce23c4d2da71e6c46c73",
+  "legacy_source_sha256": {
+    "src/optimizers/matrix_inference.py": "04bd089c22349adb4d8afbba78b007b453624dee93cbb492ce166f33c76e7523",
+    "src/optimizers/dataloaders.py": "572dd9916b6b9fc785dd59d584acfb3eb198a6a4c3ac4513a385152c5705fb57",
+    "src/baseline_validation.py": "c0ab8acc587cbfa4218a2bb48b86e80a145ea7f765cfae17726b819c1cf23502",
+    "src/corr.py": "6f5fe055a8ee96858a41bde81f31a655760c2812ffca9779377ef9634c67f7a5"
+  },
+  "git_commit": "21805597445a1da44966c92114e1e97c68ae3584",
+  "source": "User-provided server DHT preparation log; not an estimate of true background labels"
+}
