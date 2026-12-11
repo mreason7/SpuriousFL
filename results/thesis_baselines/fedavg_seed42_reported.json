@@ -1,0 +1,34 @@
+{
+  "source": "User-provided server test_results.json; copied for the experiment record",
+  "status": "PASS",
+  "method": "FedAvg_random",
+  "seed": 42,
+  "selected_round": 199,
+  "validation_reproduced": {
+    "avg_acc": 0.8515429524603837,
+    "balanced_acc": 0.814574619829316,
+    "class_recalls": [0.8810289389067524, 0.7481203007518797]
+  },
+  "test": {
+    "n": 5794,
+    "avg_acc": 0.8403520883672765,
+    "balanced_acc": 0.8133300177521741,
+    "class_recalls": [0.8618625277161862, 0.764797507788162],
+    "wga": 0.5934579439252337,
+    "groups": {
+      "y0_p0": {"n": 2255, "correct": 2243, "accuracy": 0.9946784922394678},
+      "y0_p1": {"n": 2255, "correct": 1644, "accuracy": 0.7290465631929046},
+      "y1_p0": {"n": 642, "correct": 381, "accuracy": 0.5934579439252337},
+      "y1_p1": {"n": 642, "correct": 601, "accuracy": 0.9361370716510904}
+    }
+  },
+  "single_seed_only": true,
+  "best_sha256": "e93151cf4257d8f796fd0be53f841e000dd421d9e8d5ff11727cf2cac22a07d4",
+  "training_git_commit": "074e8aa16c064d7b4efbbc1ad498282443c746c8",
+  "evaluation_git_commit": "b4c5ef5fc42576d955967d91e7b8d92886dd5fc4",
+  "cache_meta_sha256": "15c4f6efb1638a2f4236b99b418eba47655cc3b232b5310367bb8a57c65597b6",
+  "predictions_sha256": "9ffb27923da9dfa762bd08a061202385a003dd4da70a20da72788e158ccfccfb",
+  "training_validation_checkpoint_wall_seconds": 47.43705531209707,
+  "uplink_payload_bytes": 250117992,
+  "downlink_payload_bytes": 250117992
+}
