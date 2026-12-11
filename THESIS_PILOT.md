@@ -66,3 +66,5 @@ conda activate spurious
 若工作区有修改或拉取失败，先检查差异，不使用强制重置。每次实验记录当前提交哈希。服务器训练命令将在实现并核验新流程后补充。
 
 数据准备入口见 [WaterBirds 数据协议 v1](docs/thesis/waterbirds_protocol_v1.md)。
+
+CLIP 环境已在服务器检查通过；下一步见 [冻结 CLIP 特征缓存协议](docs/thesis/clip_feature_cache_v1.md)。
