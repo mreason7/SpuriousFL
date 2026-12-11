@@ -59,7 +59,7 @@ def audit_history(history, schedule, summary):
         raise ValueError('Selected validation score differs from training summary')
 
 
-def main():
+def main(expected_method='FedAvg_random', schedule_auditor=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run-dir', type=Path, required=True)
     parser.add_argument('--cache-dir', type=Path, required=True)
@@ -76,9 +76,9 @@ def main():
     meta = read_json(cache / 'cache_meta.json')
     protocol = read_json(manifest / 'protocol.json')
     if (summary['status'] != 'PASS' or summary['smoke_only'] is not False
-            or summary['formal_result'] is not True or summary['method'] != 'FedAvg_random'
+            or summary['formal_result'] is not True or summary['method'] != expected_method
             or summary['test_evaluated'] is not False):
-        raise ValueError('Expected a completed formal FedAvg training run')
+        raise ValueError(f'Expected a completed formal {expected_method} training run')
     if summary['rounds_completed'] != cfg['rounds'] or cfg['protocol'] != 'thesis-baseline-v1':
         raise ValueError('Incomplete or unsupported training protocol')
     if cfg['selection_metric'] != 'validation_class_balanced_accuracy' or not cfg['include_initial_model_in_selection']:
@@ -95,8 +95,14 @@ def main():
     if meta['complete'] is not True or meta['smoke_only'] is not False:
         raise ValueError('Incomplete feature cache')
     schedule = read_json(run / 'schedule.json')
-    if schedule != make_schedule(cfg):
-        raise ValueError('Saved schedule differs from the frozen selection algorithm')
+    extra_report = {}
+    if expected_method == 'FedAvg_random':
+        if schedule != make_schedule(cfg):
+            raise ValueError('Saved schedule differs from the frozen selection algorithm')
+    elif expected_method == 'FedDiverse_CLIP_legacy' and schedule_auditor is not None:
+        extra_report = schedule_auditor(run, cfg, summary, schedule)
+    else:
+        raise ValueError('Unsupported method or missing schedule auditor')
     history = [json.loads(line) for line in (run / 'metrics.jsonl').read_text().splitlines()]
     audit_history(history, schedule, summary)
     os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG', ':4096:8')
@@ -176,6 +182,9 @@ def main():
               'training_validation_checkpoint_wall_seconds': summary['training_validation_checkpoint_wall_seconds'],
               'uplink_payload_bytes': summary['uplink_payload_bytes'],
               'downlink_payload_bytes': summary['downlink_payload_bytes']}
+    if report.keys() & extra_report.keys():
+        raise ValueError('Method-specific report cannot overwrite shared evaluation fields')
+    report.update(extra_report)
     args.output.mkdir(parents=True, exist_ok=False)
     with (args.output / 'predictions.csv').open('w', newline='', encoding='utf-8') as f:
         writer = csv.DictWriter(f, fieldnames=list(results[0]))

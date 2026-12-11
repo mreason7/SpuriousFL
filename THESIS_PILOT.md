@@ -14,7 +14,7 @@
 
 ## 当前状态
 
-服务器已完成 seed 42 数据清单、CLIP 特征缓存、FedAvg 与 Local Only 的正式训练及固定检查点测试。FedDiverse 已完成全量 DHT 和 199 轮选择核验；当前执行主训练入口的 5 轮小规模测试。继承的旧 README 仍描述 MobileNetV2 复现，本次以 docs/thesis 下的协议与 tools/thesis_* 入口为准。
+服务器已完成 seed 42 数据清单、CLIP 特征缓存、FedAvg 与 Local Only 的正式训练及固定检查点测试。FedDiverse 已完成全量 DHT、199 轮选择核验和 200 轮正式训练；当前评价验证集选中的第 200 轮检查点。继承的旧 README 仍描述 MobileNetV2 复现，本次以 docs/thesis 下的协议与 tools/thesis_* 入口为准。
 
 本轮范围：WaterBirds + 冻结 CLIP ViT-B/16 + 轻量适配器与分类头。依次固定协议、缓存特征、运行 Local Only / FedAvg 随机选择 / FedDiverse 基线、诊断候选偏置方向、进行固定选择序列的去偏对照、补齐配对随机种子。
 
@@ -82,3 +82,5 @@ Local Only 与 FedAvg 的 seed 42 测试对照已保存；下一步见 [FedDiver
 FedDiverse 全量 DHT 已完成；下一步见 [原选择器序列核验](docs/thesis/feddiverse_selection_audit_v1.md)。
 
 FedDiverse 全部选择轮次核验通过；当前步骤见 [FedDiverse CLIP 主训练协议](docs/thesis/feddiverse_training_protocol_v1.md)。
+
+FedDiverse seed 42 正式训练已完成；当前步骤见 [固定检查点测试评价](docs/thesis/feddiverse_seed42_evaluation.md)。
