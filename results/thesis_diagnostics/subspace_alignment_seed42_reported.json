@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "protocol": "thesis-subspace-validation-alignment-v1",
+  "seed": 42,
+  "diagnostic_split": "official_validation",
+  "n": 1199,
+  "classes": {
+    "0": {
+      "class": 0,
+      "land_n": 467,
+      "water_n": 466,
+      "delta_norm": 2.432515659482351,
+      "rank": 1,
+      "random_seed": 3262022402669516892,
+      "training_explained_scatter_ratio": 0.36890939293089925,
+      "training_relative_eigengap": 0.7828110420709059,
+      "status": "PASS",
+      "squared_projection_ratio": 0.881011222020125,
+      "random_reference": {
+        "draws": 1000,
+        "rank": 1,
+        "mean": 0.0018470067199739487,
+        "q025": 1.7750695044405324e-06,
+        "q975": 0.00932620823176937,
+        "isotropic_expected_mean": 0.001953125
+      }
+    },
+    "1": {
+      "class": 1,
+      "land_n": 133,
+      "water_n": 133,
+      "delta_norm": 2.1388102392856467,
+      "rank": 1,
+      "random_seed": 5292455336092049255,
+      "training_explained_scatter_ratio": 0.11059648031393966,
+      "training_relative_eigengap": 0.13188624707822202,
+      "status": "PASS",
+      "squared_projection_ratio": 0.16937565074829622,
+      "random_reference": {
+        "draws": 1000,
+        "rank": 1,
+        "mean": 0.002097306860251255,
+        "q025": 1.526787868018482e-06,
+        "q975": 0.009787358205622956,
+        "isotropic_expected_mean": 0.001953125
+      }
+    }
+  },
+  "all_classes_evaluable": true,
+  "metric": "squared projection norm / squared background-difference norm; rank1 equals squared cosine",
+  "background_labels_used_for": "independent validation diagnosis only; no parameter selection",
+  "training_features_read": false,
+  "test_features_read": false,
+  "source_subspaces_modified": false,
+  "random_reference": "1000 independent normalized isotropic FP64 Gaussian vectors per class; CPU torch.Generator",
+  "interval_definition": "empirical random-direction 2.5% and 97.5% quantiles; not a performance confidence interval",
+  "diagnosis_and_save_seconds": 0.03598354570567608,
+  "source_summary_sha256": "1c010fb1749bcac949a2ea7a170e9ecd65e174b0c7ab040c1a65a233663c1e2e",
+  "source_subspaces_sha256": "c240f2863e812d2ae5d7bda652f25b17160a24bdc520f0dd867b7c216b38fbfd",
+  "cache_meta_sha256": "15c4f6efb1638a2f4236b99b418eba47655cc3b232b5310367bb8a57c65597b6",
+  "source_protocol_sha256": "8e8719a45dd421dfac2a852621719b15dcc94c93fcb6ce23c4d2da71e6c46c73",
+  "validation_features_sha256": "3018edb7cf1ebf91314db74f328af9fe64a6e5727a2a2211ec186143c54f2a13",
+  "validation_manifest_sha256": "6e4d75ad340f54c1d86cc357c6e487fb454869257499d947ad30398624a42555",
+  "diagnostic_groups_sha256": "de7e36bc02a698f5c7f9b353014f00e69c6f7a03050d3812d7478d04c6c4258c",
+  "diagnostic_tensors_sha256": "6f463518c6a2b59242d51c5e42a48ce1a9a9c254ae9fde362404d86770ee78e4",
+  "alignment_table_sha256": "425bcc53f80c025b04b9549d5a46a909c3ec1d21b545b7c9721b8b2ab2f2bda5",
+  "torch_version": "2.3.0+cu121",
+  "device": "cpu",
+  "script_sha256": "8866c815f02a76ffa07a8a3237594d9171eab09c409d7c5008f852eccb9ca3f5",
+  "git_commit": "b5a8e80132d1a3a07cae822297cb5bf3b01c6900",
+  "source": "User-provided server independent validation alignment output; not a debiasing result"
+}

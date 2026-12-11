@@ -14,7 +14,7 @@
 
 ## 当前状态
 
-服务器已完成 seed 42 数据清单、CLIP 特征缓存、FedAvg 与 Local Only 的正式训练及固定检查点测试。FedDiverse 的固定检查点测试已完成，seed 42 三条基线结果已齐；预实验 2 的两类秩 1 候选子空间已估计完成，当前执行独立验证集背景对齐诊断。继承的旧 README 仍描述 MobileNetV2 复现，本次以 docs/thesis 下的协议与 tools/thesis_* 入口为准。
+服务器已完成 seed 42 数据清单、CLIP 特征缓存、FedAvg 与 Local Only 的正式训练及固定检查点测试。FedDiverse 的固定检查点测试已完成，seed 42 三条基线结果已齐；预实验 2 的子空间估计与独立背景对齐诊断已完成；当前进入预实验 3，固定随机选择序列的最小不变性去偏试跑。继承的旧 README 仍描述 MobileNetV2 复现，本次以 docs/thesis 下的协议与 tools/thesis_* 入口为准。
 
 本轮范围：WaterBirds + 冻结 CLIP ViT-B/16 + 轻量适配器与分类头。依次固定协议、缓存特征、运行 Local Only / FedAvg 随机选择 / FedDiverse 基线、诊断候选偏置方向、进行固定选择序列的去偏对照、补齐配对随机种子。
 
@@ -88,3 +88,5 @@ FedDiverse seed 42 正式训练已完成；当前步骤见 [固定检查点测�
 三条基线 seed 42 已完成，见 [结果表](results/thesis_baselines/seed42_comparison.md)；下一步见 [候选子空间估计与诊断协议](docs/thesis/subspace_protocol_v1.md)。
 
 两类候选方向均通过估计与保存校验；当前步骤见 [独立背景对齐诊断](docs/thesis/subspace_alignment_v1.md)。
+
+独立背景对齐诊断已完成，见 [逐类别结果](results/thesis_diagnostics/subspace_alignment_seed42_report.md)；当前步骤见 [最小不变性去偏对照](docs/thesis/invariance_protocol_v1.md)。

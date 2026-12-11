@@ -1,0 +1,10 @@
+{
+  "protocol": "thesis-invariance-v1",
+  "lambda_invariance": 1.0,
+  "lambda_head_regularization": 0.0,
+  "normalization_epsilon": 1e-8,
+  "subspace_protocol": "thesis-class-subspace-equal-rank1-v1",
+  "projection": "h_perp = h - (h @ U_y) @ U_y.T; no centering",
+  "invariance": "mean squared distance of z/(norm(z)+eps) and z_perp/(norm(z_perp)+eps); gradients through both branches",
+  "inference": "original feature -> shared adapter -> classifier; no labels or subspaces"
+}
