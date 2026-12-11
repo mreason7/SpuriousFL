@@ -74,3 +74,5 @@ CLIP 环境已在服务器检查通过；下一步见 [冻结 CLIP 特征缓存�
 FedAvg seed 42 已完成 200 轮训练；当前步骤见 [独立测试评价](docs/thesis/fedavg_seed42_evaluation.md)。
 
 FedAvg seed 42 测试已完成并保存小型记录；下一步见 [Local Only 计算量匹配协议](docs/thesis/local_only_protocol_v1.md)。
+
+Local Only seed 42 已完成全部 30 个客户端训练；当前步骤见 [Local Only 独立测试评价](docs/thesis/local_seed42_evaluation.md)。
