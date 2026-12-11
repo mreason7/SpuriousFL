@@ -15,3 +15,6 @@ multirun
 /feature_cache/
 /features_cache/
 /model_cache/
+
+# Generated thesis manifests and experiment artifacts.
+/artifacts/thesis/
