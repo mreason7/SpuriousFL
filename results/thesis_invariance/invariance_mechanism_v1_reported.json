@@ -1,0 +1,230 @@
+{
+  "source": "server stdout at 9db7392; excludes on-disk checksums",
+  "rows": [
+    {
+      "seed": 42,
+      "snapshots": {
+        "initial": {
+          "classes": {
+            "0": {
+              "n": 3682,
+              "inv_loss": 0.031728774309158325,
+              "mean_abs_margin_shift": 0.10711817443370819,
+              "flips": 351
+            },
+            "1": {
+              "n": 1113,
+              "inv_loss": 0.018550198525190353,
+              "mean_abs_margin_shift": 0.05175250396132469,
+              "flips": 23
+            }
+          },
+          "adapter_grad": {
+            "median_inv_over_ce": 0.009485075324492154,
+            "ratio_n": 30,
+            "median_cosine": 0.0015136218177695087,
+            "cosine_n": 30
+          }
+        },
+        "E0_200": {
+          "classes": {
+            "0": {
+              "n": 3682,
+              "inv_loss": 0.03214670717716217,
+              "mean_abs_margin_shift": 2.7296502590179443,
+              "flips": 140
+            },
+            "1": {
+              "n": 1113,
+              "inv_loss": 0.018742484971880913,
+              "mean_abs_margin_shift": 0.5602326989173889,
+              "flips": 23
+            }
+          },
+          "adapter_grad": {
+            "median_inv_over_ce": 0.09397741888440733,
+            "ratio_n": 30,
+            "median_cosine": -0.09696724957165381,
+            "cosine_n": 30
+          }
+        },
+        "inv_200": {
+          "classes": {
+            "0": {
+              "n": 3682,
+              "inv_loss": 0.03145197778940201,
+              "mean_abs_margin_shift": 2.716322422027588,
+              "flips": 137
+            },
+            "1": {
+              "n": 1113,
+              "inv_loss": 0.018491066992282867,
+              "mean_abs_margin_shift": 0.5605717897415161,
+              "flips": 22
+            }
+          },
+          "adapter_grad": {
+            "median_inv_over_ce": 0.09484289145610139,
+            "ratio_n": 30,
+            "median_cosine": -0.09840177018478263,
+            "cosine_n": 30
+          }
+        }
+      },
+      "unprojected_mean_abs_margin_difference": {
+        "0": 0.018267547711730003,
+        "1": 0.01770603656768799
+      }
+    },
+    {
+      "seed": 3407,
+      "snapshots": {
+        "initial": {
+          "classes": {
+            "0": {
+              "n": 3682,
+              "inv_loss": 0.049031808972358704,
+              "mean_abs_margin_shift": 0.2259620577096939,
+              "flips": 210
+            },
+            "1": {
+              "n": 1113,
+              "inv_loss": 0.06152338907122612,
+              "mean_abs_margin_shift": 0.16679513454437256,
+              "flips": 75
+            }
+          },
+          "adapter_grad": {
+            "median_inv_over_ce": 0.027425894310052948,
+            "ratio_n": 30,
+            "median_cosine": 0.03028822164846614,
+            "cosine_n": 30
+          }
+        },
+        "E0_200": {
+          "classes": {
+            "0": {
+              "n": 3682,
+              "inv_loss": 0.049522317945957184,
+              "mean_abs_margin_shift": 3.548158884048462,
+              "flips": 369
+            },
+            "1": {
+              "n": 1113,
+              "inv_loss": 0.062055803835392,
+              "mean_abs_margin_shift": 1.154510498046875,
+              "flips": 58
+            }
+          },
+          "adapter_grad": {
+            "median_inv_over_ce": 0.15843524949269003,
+            "ratio_n": 30,
+            "median_cosine": -0.08092640098544125,
+            "cosine_n": 30
+          }
+        },
+        "inv_200": {
+          "classes": {
+            "0": {
+              "n": 3682,
+              "inv_loss": 0.04834999144077301,
+              "mean_abs_margin_shift": 3.5294718742370605,
+              "flips": 369
+            },
+            "1": {
+              "n": 1113,
+              "inv_loss": 0.06073297560214996,
+              "mean_abs_margin_shift": 1.1455172300338745,
+              "flips": 58
+            }
+          },
+          "adapter_grad": {
+            "median_inv_over_ce": 0.1596861247924776,
+            "ratio_n": 30,
+            "median_cosine": -0.08065271007281652,
+            "cosine_n": 30
+          }
+        }
+      },
+      "unprojected_mean_abs_margin_difference": {
+        "0": 0.022758791223168373,
+        "1": 0.027208002284169197
+      }
+    },
+    {
+      "seed": 2026,
+      "snapshots": {
+        "initial": {
+          "classes": {
+            "0": {
+              "n": 3682,
+              "inv_loss": 0.03255608677864075,
+              "mean_abs_margin_shift": 0.26351577043533325,
+              "flips": 25
+            },
+            "1": {
+              "n": 1113,
+              "inv_loss": 0.020718548446893692,
+              "mean_abs_margin_shift": 0.12875570356845856,
+              "flips": 34
+            }
+          },
+          "adapter_grad": {
+            "median_inv_over_ce": 0.04549088402693434,
+            "ratio_n": 30,
+            "median_cosine": -0.025373927551488713,
+            "cosine_n": 30
+          }
+        },
+        "E0_200": {
+          "classes": {
+            "0": {
+              "n": 3682,
+              "inv_loss": 0.032894331961870193,
+              "mean_abs_margin_shift": 2.4715402126312256,
+              "flips": 78
+            },
+            "1": {
+              "n": 1113,
+              "inv_loss": 0.020897995680570602,
+              "mean_abs_margin_shift": 0.06299319863319397,
+              "flips": 6
+            }
+          },
+          "adapter_grad": {
+            "median_inv_over_ce": 0.09479292352446632,
+            "ratio_n": 30,
+            "median_cosine": -0.10810290031379124,
+            "cosine_n": 30
+          }
+        },
+        "inv_200": {
+          "classes": {
+            "0": {
+              "n": 3682,
+              "inv_loss": 0.03230578452348709,
+              "mean_abs_margin_shift": 2.4634690284729004,
+              "flips": 78
+            },
+            "1": {
+              "n": 1113,
+              "inv_loss": 0.02064512111246586,
+              "mean_abs_margin_shift": 0.0615437887609005,
+              "flips": 6
+            }
+          },
+          "adapter_grad": {
+            "median_inv_over_ce": 0.09546518767394357,
+            "ratio_n": 30,
+            "median_cosine": -0.11492071692507952,
+            "cosine_n": 30
+          }
+        }
+      },
+      "unprojected_mean_abs_margin_difference": {
+        "0": 0.014037626795470715,
+        "1": 0.01437273621559143
+      }
+    }
+  ]
+}
