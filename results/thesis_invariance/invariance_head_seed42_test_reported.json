@@ -1,0 +1,139 @@
+{
+  "status": "PASS",
+  "method": "FedAvg_random_invariance_head",
+  "seed": 42,
+  "selected_round": 46,
+  "validation_reproduced": {
+    "avg_acc": 0.8623853211009175,
+    "balanced_acc": 0.8336355357847995,
+    "class_recalls": [
+      0.8853161843515541,
+      0.7819548872180451
+    ]
+  },
+  "test": {
+    "n": 5794,
+    "avg_acc": 0.860717984121505,
+    "balanced_acc": 0.8375537918505778,
+    "class_recalls": [
+      0.8791574279379157,
+      0.7959501557632399
+    ],
+    "wga": 0.6635514018691588,
+    "groups": {
+      "y0_p0": {
+        "n": 2255,
+        "correct": 2238,
+        "accuracy": 0.9924611973392461
+      },
+      "y0_p1": {
+        "n": 2255,
+        "correct": 1727,
+        "accuracy": 0.7658536585365854
+      },
+      "y1_p0": {
+        "n": 642,
+        "correct": 426,
+        "accuracy": 0.6635514018691588
+      },
+      "y1_p1": {
+        "n": 642,
+        "correct": 596,
+        "accuracy": 0.9283489096573209
+      }
+    }
+  },
+  "single_seed_only": true,
+  "group_definition": "y=bird class, place=background; 0=land, 1=water",
+  "selection_rule": "earliest maximum validation class-balanced accuracy; no test selection",
+  "run_dir": "/root/SpuriousFL-thesis-pilot/artifacts/thesis/invariance_head_seed42_v1",
+  "best_sha256": "09888bb10d0e62e92c95d965bb74dbb4c5b042b4a5c87595783c6d5c9bbf8649",
+  "training_git_commit": "93dddac7cc15e7c409de73b1c9169d38a60984dd",
+  "evaluation_git_commit": "afe48e12e86948ca57b1598b3ad38a08e2936fe7",
+  "evaluation_script_sha256": "87f41e1a3306f6b9a3b08e9fde726e7f7777f126055d6897aaccc84d4be52802",
+  "training_summary_sha256": "56893d0713c7263b9983e3a0feaa4842ea847c7e92feab49412a1068fc704a63",
+  "metrics_history_sha256": "faf7675f5f0bad000f66561dbd917141c60bcaea66774f2ab9bc9538a2540e23",
+  "cache_meta_sha256": "15c4f6efb1638a2f4236b99b418eba47655cc3b232b5310367bb8a57c65597b6",
+  "diagnostic_groups_sha256": "de7e36bc02a698f5c7f9b353014f00e69c6f7a03050d3812d7478d04c6c4258c",
+  "training_validation_checkpoint_wall_seconds": 103.32166455872357,
+  "uplink_payload_bytes": 250117992,
+  "downlink_payload_bytes": 250117992,
+  "config_sha256": "a976389e8d91d70bbf13d5ab5a393044c9db6bb4ce8d902a4af35441a921b00f",
+  "schedule_sha256": "fa8c5679b7e48208f9c8246d6ff88b11cd43747335a99e51afa72440a489c10e",
+  "initial_sha256": "fa8db6d8f634a7596a2e9b21cb7a494b925de519cc88cb7873dd4e6820fc4780",
+  "subspaces_sha256": "c240f2863e812d2ae5d7bda652f25b17160a24bdc520f0dd867b7c216b38fbfd",
+  "method_config": {
+    "protocol": "thesis-invariance-head-v1",
+    "lambda_invariance": 1,
+    "lambda_head_regularization": 1,
+    "normalization_epsilon": 1e-8,
+    "subspace_protocol": "thesis-class-subspace-equal-rank1-v1",
+    "projection": "h_perp = h - (h @ U_y) @ U_y.T; no centering",
+    "invariance": "mean squared distance of z/(norm(z)+eps) and z_perp/(norm(z_perp)+eps); gradients through both branches",
+    "inference": "original feature -> shared adapter -> classifier; no labels or subspaces",
+    "head_regularizer": "mean class-wise squared cosine of head row with detached within-minibatch mean residual z - z_perp"
+  },
+  "method_config_sha256": "e51c567c4dad35afc3b45f28b10fcbda9240e54662f5ba82d3e685d4444b2acd",
+  "local_optimizer_steps": 9105,
+  "control_replay_steps": 330,
+  "statistics_upload_bytes_fp64_plus_int64_counts": 246240,
+  "basis_downlink_bytes_fp32_all_30_clients": 122880,
+  "evaluation_entrypoint_sha256": "5f412e7d006b0eb085a24b3c70e095d36c12c462617780d2d2f100441c7bec9b",
+  "paired_test": {
+    "invariance": {
+      "reference_round": 199,
+      "reference_predictions_sha256": "06a87cae055bf8bcd8c55c116b5d4d7582e27779be905cbdd31ba28980cf4a8f",
+      "delta_pp": {
+        "avg_acc": 2.019330341732828,
+        "balanced_acc": 2.4112909353392498,
+        "wga": 7.009345794392519
+      },
+      "flips": {
+        "y0_p0": {
+          "wrong_to_right": 1,
+          "right_to_wrong": 6
+        },
+        "y0_p1": {
+          "wrong_to_right": 111,
+          "right_to_wrong": 29
+        },
+        "y1_p0": {
+          "wrong_to_right": 46,
+          "right_to_wrong": 1
+        },
+        "y1_p1": {
+          "wrong_to_right": 0,
+          "right_to_wrong": 5
+        }
+      }
+    },
+    "fedavg": {
+      "reference_round": 199,
+      "reference_predictions_sha256": "9ffb27923da9dfa762bd08a061202385a003dd4da70a20da72788e158ccfccfb",
+      "delta_pp": {
+        "avg_acc": 2.0365895754228536,
+        "balanced_acc": 2.4223774098403705,
+        "wga": 7.009345794392519
+      },
+      "flips": {
+        "y0_p0": {
+          "wrong_to_right": 1,
+          "right_to_wrong": 6
+        },
+        "y0_p1": {
+          "wrong_to_right": 112,
+          "right_to_wrong": 29
+        },
+        "y1_p0": {
+          "wrong_to_right": 46,
+          "right_to_wrong": 1
+        },
+        "y1_p1": {
+          "wrong_to_right": 0,
+          "right_to_wrong": 5
+        }
+      }
+    }
+  },
+  "predictions_sha256": "9fc9d5892125db3dcb3836e33eac514989da66c2d24569266368fe4b9297ed14"
+}
