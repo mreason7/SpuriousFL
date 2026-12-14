@@ -46,6 +46,17 @@ python -u tools/thesis_train_invariance.py \
   --output artifacts/thesis/invariance_smoke_seed42 --smoke
 ```
 
-确认自检、零系数首轮复现及 5 轮 smoke 全部通过后，正式训练去掉 `--smoke`，改用输出 `artifacts/thesis/invariance_seed42_v1`。保存独立产物，不覆盖 E0 或 smoke。测试评价入口后续接入；训练入口不读测试集。
+确认自检、零系数首轮复现及 5 轮 smoke 全部通过后，正式训练去掉 `--smoke`，改用输出 `artifacts/thesis/invariance_seed42_v1`。保存独立产物，不覆盖 E0 或 smoke。训练入口不读测试集。
 
-本地已检查 Python 3.10 语法、CLI 和固定配置。当前本地没有 PyTorch，数值自检及 GPU 运行须由服务器完成。
+服务器 7c54689 已通过自检、零系数首轮复现及 5 轮试跑。共 330 次主训练更新，投影分支处理 10560 个样本次。试跑的最佳验证类别平衡准确率为 75.81%，出现在第 3 轮。该项仅用于流程核验。
+
+## 正式训练与固定检查点评价
+
+在服务器仓库根目录激活 spurious 环境后，以下两步依次执行。正式训练从与 E0 相同的初始化开始。训练成功后，评价程序先检查与 E0 配对的初始化、配置、选择序列、主训练预算和子空间来源，再审计逐轮损失、有效样本数与选模历史。只有重新计算的验证成绩与记录一致，才评价固定 best.pt 在全部 5794 个测试样本上的表现。
+
+```bash
+python -u tools/thesis_train_invariance.py --reference-dir artifacts/thesis/fedavg_seed42_v1 --subspace-dir artifacts/thesis/subspace_equal_rank1_seed42 --cache-dir artifacts/thesis/clip_features_seed42 --manifest-dir artifacts/thesis/waterbirds_seed42 --output artifacts/thesis/invariance_seed42_v1 &&
+python -u tools/thesis_evaluate_invariance.py --run-dir artifacts/thesis/invariance_seed42_v1 --reference-dir artifacts/thesis/fedavg_seed42_v1 --cache-dir artifacts/thesis/clip_features_seed42 --manifest-dir artifacts/thesis/waterbirds_seed42 --output artifacts/thesis/invariance_seed42_v1_test
+```
+
+若正式训练已完成，只执行第二条命令。评价沿用 FedAvg 的测试流程，在单独的目录保存 test_results.json 和 predictions.csv。主对照为同种子随机 FedAvg，报告 AvgAcc、WGA、四组准确率及新增开销。

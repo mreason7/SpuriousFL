@@ -65,6 +65,8 @@ def main(expected_method='FedAvg_random', schedule_auditor=None):
     parser.add_argument('--cache-dir', type=Path, required=True)
     parser.add_argument('--manifest-dir', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    if expected_method == 'FedAvg_random_invariance':
+        parser.add_argument('--reference-dir', type=Path, required=True)
     args = parser.parse_args()
     if args.output.exists():
         raise FileExistsError(f'Output exists: {args.output}')
@@ -99,6 +101,8 @@ def main(expected_method='FedAvg_random', schedule_auditor=None):
     if expected_method == 'FedAvg_random':
         if schedule != make_schedule(cfg):
             raise ValueError('Saved schedule differs from the frozen selection algorithm')
+    elif expected_method == 'FedAvg_random_invariance' and schedule_auditor is not None:
+        extra_report = schedule_auditor(run, cfg, summary, schedule, args.reference_dir)
     elif expected_method == 'FedDiverse_CLIP_legacy' and schedule_auditor is not None:
         extra_report = schedule_auditor(run, cfg, summary, schedule)
     else:
