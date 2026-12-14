@@ -14,7 +14,7 @@
 
 ## 当前状态
 
-服务器已完成 seed 42 数据清单、CLIP 特征缓存、FedAvg 与 Local Only 的正式训练及固定检查点测试。FedDiverse 的固定检查点测试已完成，seed 42 三条基线结果已齐；预实验 2 的子空间估计与独立背景对齐诊断已完成；预实验 3 的 seed 42 正式训练和固定检查点测试已完成。配对种子 42、3407、2026 均已核验，见[三种子报告与补充诊断](results/thesis_paired/README.md)。第 200 轮训练集诊断已完成，详见[不变性约束诊断与适配器、分类头交叉对照](results/thesis_invariance/invariance_mechanism_v1.md)。继承的旧 README 仍描述 MobileNetV2 复现，本次以 docs/thesis 下的协议与 tools/thesis_* 入口为准。
+服务器已完成 seed 42 数据清单、CLIP 特征缓存、FedAvg 与 Local Only 的正式训练及固定检查点测试。FedDiverse 的固定检查点测试已完成，seed 42 三条基线结果已齐；预实验 2 的子空间估计与独立背景对齐诊断已完成；预实验 3 的 seed 42 正式训练和固定检查点测试已完成。配对种子 42、3407、2026 均已核验，见[三种子报告与补充诊断](results/thesis_paired/README.md)。第 200 轮[训练集诊断](results/thesis_invariance/invariance_mechanism_v1.md)和[适配器、分类头交叉对照](results/thesis_invariance/invariance_swaps_v1.md)已完成。下一步仅试跑逐类分类头正则 5 轮。继承的旧 README 仍描述 MobileNetV2 复现，本次以 docs/thesis 下的协议与 tools/thesis_* 入口为准。
 
 本轮范围：WaterBirds + 冻结 CLIP ViT-B/16 + 轻量适配器与分类头。依次固定协议、缓存特征、运行 Local Only / FedAvg 随机选择 / FedDiverse 基线、诊断候选偏置方向、进行固定选择序列的去偏对照、补齐配对随机种子。
 
