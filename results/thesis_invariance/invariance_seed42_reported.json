@@ -1,0 +1,163 @@
+{
+  "source": "User-supplied server log. Training summary SHA256 verified against the evaluation record.",
+  "training": {
+    "status": "PASS",
+    "method": "FedAvg_random_invariance",
+    "seed": 42,
+    "smoke_only": false,
+    "formal_result": true,
+    "rounds_completed": 200,
+    "best_round": 199,
+    "best_validation": {
+      "avg_acc": 0.8523769808173478,
+      "balanced_acc": 0.8151105255099163,
+      "class_recalls": [
+        0.8821007502679529,
+        0.7481203007518797
+      ]
+    },
+    "method_config": {
+      "protocol": "thesis-invariance-v1",
+      "lambda_invariance": 1.0,
+      "lambda_head_regularization": 0.0,
+      "normalization_epsilon": 1e-08,
+      "subspace_protocol": "thesis-class-subspace-equal-rank1-v1",
+      "projection": "h_perp = h - (h @ U_y) @ U_y.T; no centering",
+      "invariance": "mean squared distance of z/(norm(z)+eps) and z_perp/(norm(z_perp)+eps); gradients through both branches",
+      "inference": "original feature -> shared adapter -> classifier; no labels or subspaces"
+    },
+    "trainable_parameters": 34338,
+    "model_payload_bytes": 137352,
+    "local_optimizer_steps": 9105,
+    "projected_branch_samples": 291360,
+    "uplink_payload_bytes": 250117992,
+    "downlink_payload_bytes": 250117992,
+    "statistics_upload_bytes_fp64_plus_int64_counts": 246240,
+    "basis_downlink_bytes_fp32_all_30_clients": 122880,
+    "communication_definition": "logical FP32 model unicast; setup statistics FP64 and counts INT64, bases cast FP32 to all 30 clients, separately reported; excludes control/transport",
+    "training_validation_checkpoint_wall_seconds": 68.57736127637327,
+    "projection_precompute_seconds": 0.29021808318793774,
+    "subspace_estimation_seconds_reported": 0.014894879423081875,
+    "zero_weight_reference_check": "first-round validation exactly reproduced; audit model discarded",
+    "zero_weight_audit_optimizer_steps": 150,
+    "zero_weight_audit_seconds": 1.2537446282804012,
+    "test_evaluated": false,
+    "background_labels_read": false,
+    "alignment_diagnostics_read": false,
+    "inference_uses_labels_or_subspaces": false,
+    "valid_subspace_classes": [
+      0,
+      1
+    ],
+    "reference_summary_sha256": "059932dfb825cc3cd6da73fdc77b705f7ed62f79c31a16c9bbf0d82b9f351f46",
+    "reference_history_sha256": "aa5a59814493d1103f1f41d18874fa4ae7e47ef4da22101a067bff30773e5d1f",
+    "cache_meta_sha256": "15c4f6efb1638a2f4236b99b418eba47655cc3b232b5310367bb8a57c65597b6",
+    "source_protocol_sha256": "8e8719a45dd421dfac2a852621719b15dcc94c93fcb6ce23c4d2da71e6c46c73",
+    "config_sha256": "a976389e8d91d70bbf13d5ab5a393044c9db6bb4ce8d902a4af35441a921b00f",
+    "method_config_sha256": "61a69fb61fa5e317317aac959b7963e92226ffbec591fbb22d58f59c70f01b98",
+    "schedule_sha256": "fa8c5679b7e48208f9c8246d6ff88b11cd43747335a99e51afa72440a489c10e",
+    "initial_sha256": "fa8db6d8f634a7596a2e9b21cb7a494b925de519cc88cb7873dd4e6820fc4780",
+    "best_sha256": "1a3665295be5c41ba06a9a1b9cc715619472324ac21d007fba64b3a9a52b183e",
+    "subspace_summary_sha256": "1c010fb1749bcac949a2ea7a170e9ecd65e174b0c7ab040c1a65a233663c1e2e",
+    "subspaces_sha256": "c240f2863e812d2ae5d7bda652f25b17160a24bdc520f0dd867b7c216b38fbfd",
+    "metrics_history_sha256": "96d4202cc4b0e4afdcd357a637353bc96f072a10ce2cff9d822abe0636076287",
+    "torch_version": "2.3.0+cu121",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "script_sha256": "dd37ce78aaafdd3c612310a3e1a9724473e7175cfb04ef2bf0d0ee12c86ae962",
+    "git_commit": "24a3052fd9c75507cf8904ee4cc3be7d11cf60d1"
+  },
+  "evaluation": {
+    "status": "PASS",
+    "method": "FedAvg_random_invariance",
+    "seed": 42,
+    "selected_round": 199,
+    "validation_reproduced": {
+      "avg_acc": 0.8523769808173478,
+      "balanced_acc": 0.8151105255099163,
+      "class_recalls": [
+        0.8821007502679529,
+        0.7481203007518797
+      ]
+    },
+    "test": {
+      "n": 5794,
+      "avg_acc": 0.8405246807041767,
+      "balanced_acc": 0.8134408824971853,
+      "class_recalls": [
+        0.8620842572062084,
+        0.764797507788162
+      ],
+      "wga": 0.5934579439252337,
+      "groups": {
+        "y0_p0": {
+          "n": 2255,
+          "correct": 2243,
+          "accuracy": 0.9946784922394678
+        },
+        "y0_p1": {
+          "n": 2255,
+          "correct": 1645,
+          "accuracy": 0.729490022172949
+        },
+        "y1_p0": {
+          "n": 642,
+          "correct": 381,
+          "accuracy": 0.5934579439252337
+        },
+        "y1_p1": {
+          "n": 642,
+          "correct": 601,
+          "accuracy": 0.9361370716510904
+        }
+      }
+    },
+    "single_seed_only": true,
+    "group_definition": "y=bird class, place=background; 0=land, 1=water",
+    "selection_rule": "earliest maximum validation class-balanced accuracy; no test selection",
+    "run_dir": "/root/SpuriousFL-thesis-pilot/artifacts/thesis/invariance_seed42_v1",
+    "best_sha256": "1a3665295be5c41ba06a9a1b9cc715619472324ac21d007fba64b3a9a52b183e",
+    "training_git_commit": "24a3052fd9c75507cf8904ee4cc3be7d11cf60d1",
+    "evaluation_git_commit": "24a3052fd9c75507cf8904ee4cc3be7d11cf60d1",
+    "evaluation_script_sha256": "3599c0f70bc9a840b3d00fddb65d3dbeaa8901c8905c79774c7083bcdf3675c6",
+    "training_summary_sha256": "1c933c50e8dc749a907954c34131d7e6af3c9a2dfd54db5592b1c5106a15bf0e",
+    "metrics_history_sha256": "96d4202cc4b0e4afdcd357a637353bc96f072a10ce2cff9d822abe0636076287",
+    "cache_meta_sha256": "15c4f6efb1638a2f4236b99b418eba47655cc3b232b5310367bb8a57c65597b6",
+    "diagnostic_groups_sha256": "de7e36bc02a698f5c7f9b353014f00e69c6f7a03050d3812d7478d04c6c4258c",
+    "training_validation_checkpoint_wall_seconds": 68.57736127637327,
+    "uplink_payload_bytes": 250117992,
+    "downlink_payload_bytes": 250117992,
+    "reference_summary_sha256": "059932dfb825cc3cd6da73fdc77b705f7ed62f79c31a16c9bbf0d82b9f351f46",
+    "reference_history_sha256": "aa5a59814493d1103f1f41d18874fa4ae7e47ef4da22101a067bff30773e5d1f",
+    "config_sha256": "a976389e8d91d70bbf13d5ab5a393044c9db6bb4ce8d902a4af35441a921b00f",
+    "initial_sha256": "fa8db6d8f634a7596a2e9b21cb7a494b925de519cc88cb7873dd4e6820fc4780",
+    "schedule_sha256": "fa8c5679b7e48208f9c8246d6ff88b11cd43747335a99e51afa72440a489c10e",
+    "method_config": {
+      "protocol": "thesis-invariance-v1",
+      "lambda_invariance": 1.0,
+      "lambda_head_regularization": 0.0,
+      "normalization_epsilon": 1e-08,
+      "subspace_protocol": "thesis-class-subspace-equal-rank1-v1",
+      "projection": "h_perp = h - (h @ U_y) @ U_y.T; no centering",
+      "invariance": "mean squared distance of z/(norm(z)+eps) and z_perp/(norm(z_perp)+eps); gradients through both branches",
+      "inference": "original feature -> shared adapter -> classifier; no labels or subspaces"
+    },
+    "method_config_sha256": "61a69fb61fa5e317317aac959b7963e92226ffbec591fbb22d58f59c70f01b98",
+    "subspace_summary_sha256": "1c010fb1749bcac949a2ea7a170e9ecd65e174b0c7ab040c1a65a233663c1e2e",
+    "subspaces_sha256": "c240f2863e812d2ae5d7bda652f25b17160a24bdc520f0dd867b7c216b38fbfd",
+    "valid_subspace_classes": [
+      0,
+      1
+    ],
+    "local_optimizer_steps": 9105,
+    "projected_branch_samples": 291360,
+    "communication_definition": "logical FP32 model unicast; setup statistics FP64 and counts INT64, bases cast FP32 to all 30 clients, separately reported; excludes control/transport",
+    "statistics_upload_bytes_fp64_plus_int64_counts": 246240,
+    "basis_downlink_bytes_fp32_all_30_clients": 122880,
+    "projection_precompute_seconds": 0.29021808318793774,
+    "subspace_estimation_seconds_reported": 0.014894879423081875,
+    "zero_weight_audit_seconds": 1.2537446282804012,
+    "zero_weight_audit_optimizer_steps": 150,
+    "evaluation_entrypoint_sha256": "ba96a562d13db5943978c573b352763cfc276018c862b9b19f0949657837e150",
+    "predictions_sha256": "06a87cae055bf8bcd8c55c116b5d4d7582e27779be905cbdd31ba28980cf4a8f"
+  }
+}
