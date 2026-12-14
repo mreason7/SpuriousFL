@@ -14,7 +14,7 @@
 
 ## 当前状态
 
-服务器已完成 seed 42 数据清单、CLIP 特征缓存、FedAvg 与 Local Only 的正式训练及固定检查点测试。FedDiverse 的固定检查点测试已完成，seed 42 三条基线结果已齐；预实验 2 的子空间估计与独立背景对齐诊断已完成；预实验 3 的 seed 42 正式训练和固定检查点测试已完成。当前补充 3407 和 2026 两个配对种子。继承的旧 README 仍描述 MobileNetV2 复现，本次以 docs/thesis 下的协议与 tools/thesis_* 入口为准。
+服务器已完成 seed 42 数据清单、CLIP 特征缓存、FedAvg 与 Local Only 的正式训练及固定检查点测试。FedDiverse 的固定检查点测试已完成，seed 42 三条基线结果已齐；预实验 2 的子空间估计与独立背景对齐诊断已完成；预实验 3 的 seed 42 正式训练和固定检查点测试已完成。配对种子 42、3407、2026 均已核验，见[三种子报告与补充诊断](results/thesis_paired/README.md)。下一步复用训练集特征，比较第 200 轮模型的表征和分类间隔变化。继承的旧 README 仍描述 MobileNetV2 复现，本次以 docs/thesis 下的协议与 tools/thesis_* 入口为准。
 
 本轮范围：WaterBirds + 冻结 CLIP ViT-B/16 + 轻量适配器与分类头。依次固定协议、缓存特征、运行 Local Only / FedAvg 随机选择 / FedDiverse 基线、诊断候选偏置方向、进行固定选择序列的去偏对照、补齐配对随机种子。
 
