@@ -1,0 +1,74 @@
+{
+  "source": "server stdout, commit 93dddac; prefix losses rounded to six decimals",
+  "prefix": [
+    {
+      "round": 1,
+      "control_head": 0.002493,
+      "head": 0.002299
+    },
+    {
+      "round": 2,
+      "control_head": 0.006006,
+      "head": 0.004864
+    },
+    {
+      "round": 3,
+      "control_head": 0.011749,
+      "head": 0.008508
+    },
+    {
+      "round": 4,
+      "control_head": 0.017248,
+      "head": 0.01102
+    },
+    {
+      "round": 5,
+      "control_head": 0.022229,
+      "head": 0.01251
+    }
+  ],
+  "summary": {
+    "seed": 42,
+    "rounds_completed": 200,
+    "local_optimizer_steps": 9105,
+    "best_round": 46,
+    "best_validation": {
+      "avg_acc": 0.8623853211009175,
+      "balanced_acc": 0.8336355357847995,
+      "class_recalls": [
+        0.8853161843515541,
+        0.7819548872180451
+      ]
+    },
+    "reference_best_round": 199,
+    "reference_best_validation": {
+      "avg_acc": 0.8523769808173478,
+      "balanced_acc": 0.8151105255099163,
+      "class_recalls": [
+        0.8821007502679529,
+        0.7481203007518797
+      ]
+    },
+    "validation_delta_pp": 1.8525010274883291,
+    "paired_train_probe_round200": {
+      "inv_only": {
+        "head_penalty": 0.09704083204269409,
+        "margin_direction_penalty": 0.11706604808568954,
+        "mean_abs_margin_shift": {
+          "0": 2.716322660446167,
+          "1": 0.5605717897415161
+        }
+      },
+      "inv_head": {
+        "head_penalty": 0.0008952019852586091,
+        "margin_direction_penalty": 0.07221446931362152,
+        "mean_abs_margin_shift": {
+          "0": 2.1951305866241455,
+          "1": 0.25835859775543213
+        }
+      }
+    },
+    "training_validation_checkpoint_wall_seconds": 103.32166455872357,
+    "test_evaluated": false
+  }
+}

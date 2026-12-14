@@ -68,6 +68,10 @@ def main(expected_method='FedAvg_random', schedule_auditor=None):
     if expected_method == 'FedAvg_random_invariance':
         parser.add_argument('--reference-dir', type=Path, required=True)
     args = parser.parse_args()
+    return evaluate_run(args, expected_method, schedule_auditor)
+
+
+def evaluate_run(args, expected_method, schedule_auditor, *, comparison=None, device='cuda'):
     if args.output.exists():
         raise FileExistsError(f'Output exists: {args.output}')
     run, cache, manifest = args.run_dir, args.cache_dir, args.manifest_dir
@@ -103,7 +107,7 @@ def main(expected_method='FedAvg_random', schedule_auditor=None):
             raise ValueError('Saved schedule differs from the frozen selection algorithm')
     elif expected_method == 'FedAvg_random_invariance' and schedule_auditor is not None:
         extra_report = schedule_auditor(run, cfg, summary, schedule, args.reference_dir)
-    elif expected_method == 'FedDiverse_CLIP_legacy' and schedule_auditor is not None:
+    elif expected_method in ('FedDiverse_CLIP_legacy', 'FedAvg_random_invariance_head') and schedule_auditor is not None:
         extra_report = schedule_auditor(run, cfg, summary, schedule)
     else:
         raise ValueError('Unsupported method or missing schedule auditor')
@@ -111,17 +115,17 @@ def main(expected_method='FedAvg_random', schedule_auditor=None):
     audit_history(history, schedule, summary)
     os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG', ':4096:8')
     import torch
-    if not torch.cuda.is_available():
+    if device == 'cuda' and not torch.cuda.is_available():
         raise RuntimeError('CUDA required to reproduce training validation evaluation')
     torch.use_deterministic_algorithms(True)
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
     torch.backends.cudnn.benchmark = False
-    model = build_model(cfg['model']).to('cuda')
+    model = build_model(cfg['model']).to(device)
     model.load_state_dict(torch.load(run / 'best.pt', map_location='cpu', weights_only=True))
     model.eval().requires_grad_(False)
     val = load_split(cache, manifest, 'val', meta, protocol)
-    val_score = evaluate(model, val, 'cuda')
+    val_score = evaluate(model, val, device)
     if val_score != summary['best_validation']:
         raise ValueError('Checkpoint does not reproduce its recorded validation scores')
     print(f"PASS: selected round {summary['best_round']} is the earliest validation maximum; checkpoint verified.", flush=True)
@@ -153,7 +157,7 @@ def main(expected_method='FedAvg_random', schedule_auditor=None):
     predictions = []
     with torch.inference_mode():
         for h in data['features'].split(512):
-            logits = model(h.to('cuda'))
+            logits = model(h.to(device))
             if not torch.isfinite(logits).all():
                 raise RuntimeError('Nonfinite test predictions')
             predictions.extend(logits.argmax(1).cpu().tolist())
@@ -189,6 +193,8 @@ def main(expected_method='FedAvg_random', schedule_auditor=None):
     if report.keys() & extra_report.keys():
         raise ValueError('Method-specific report cannot overwrite shared evaluation fields')
     report.update(extra_report)
+    if comparison is not None:
+        report['paired_test'] = comparison(results, report)
     args.output.mkdir(parents=True, exist_ok=False)
     with (args.output / 'predictions.csv').open('w', newline='', encoding='utf-8') as f:
         writer = csv.DictWriter(f, fieldnames=list(results[0]))
