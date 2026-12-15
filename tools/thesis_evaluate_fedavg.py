@@ -107,7 +107,8 @@ def evaluate_run(args, expected_method, schedule_auditor, *, comparison=None, de
             raise ValueError('Saved schedule differs from the frozen selection algorithm')
     elif expected_method == 'FedAvg_random_invariance' and schedule_auditor is not None:
         extra_report = schedule_auditor(run, cfg, summary, schedule, args.reference_dir)
-    elif expected_method in ('FedDiverse_CLIP_legacy', 'FedAvg_random_invariance_head') and schedule_auditor is not None:
+    elif expected_method in ('FedDiverse_CLIP_legacy', 'FedAvg_random_invariance_head',
+                            'FedAvg_random_head_only') and schedule_auditor is not None:
         extra_report = schedule_auditor(run, cfg, summary, schedule)
     else:
         raise ValueError('Unsupported method or missing schedule auditor')

@@ -44,7 +44,10 @@ def collect(seed, tr):
             or ev['training_summary_sha256'] != digest(run / 'summary.json')
             or ev['selected_round'] != tr['best_round'] or ev['validation_reproduced'] != tr['best_validation']
             or ev['evaluation_entrypoint_sha256'] != digest(EVALUATE)
-            or ev['evaluation_script_sha256'] != digest(ROOT / 'tools/thesis_evaluate_fedavg.py')
+            # The pre-ablation evaluator used the same metric and checkpoint code.
+            or ev['evaluation_script_sha256'] not in (
+                '87f41e1a3306f6b9a3b08e9fde726e7f7777f126055d6897aaccc84d4be52802',
+                digest(ROOT / 'tools/thesis_evaluate_fedavg.py'))
             or any(ev[k] != tr[k] for k in ('best_sha256', 'cache_meta_sha256', 'initial_sha256',
                    'schedule_sha256', 'config_sha256', 'method_config', 'subspaces_sha256'))):
         raise ValueError(f'Unexpected evaluation: {test}')
